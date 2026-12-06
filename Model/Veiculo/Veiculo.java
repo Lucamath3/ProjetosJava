@@ -1,0 +1,118 @@
+package Locadora.br.uema.locadora.Model.Veiculo;
+
+import java.io.Serializable;
+import java.util.UUID;
+
+import Locadora.br.uema.locadora.Enums.Situacao;
+
+public abstract class Veiculo implements Serializable{
+    
+    private final UUID idVeiculo;
+    private String placa;
+    private String marca;
+    private String modelo;
+    private String ano;
+    private String quilometragem;
+    private Double valorDiaria;
+    private Situacao situacaoVeiculo;
+
+    // Construtor da classe Veículo
+
+    public Veiculo(String placa, String marca, String modelo, String ano,
+                   String quilometragem, Double valorDiaria, 
+                   Situacao situacaoVeiculo){
+        this.idVeiculo = UUID.randomUUID();
+        this.placa = placa;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.ano = ano;
+        this.quilometragem = quilometragem;
+        this.valorDiaria = valorDiaria;
+        this.situacaoVeiculo = situacaoVeiculo;
+    }
+
+    // Construtor vazio com apenas o ID para herança
+    public Veiculo(){
+        this.idVeiculo = UUID.randomUUID();
+    };
+
+    // Métodos Exigidos
+
+    void exibirInformacoesVeiculo(){
+        System.out.printf("Situação do veículo placa [%s], modelo %s:\n",this.placa, this.modelo);
+        System.out.printf("Marca: %s\nModelo: %s\nAno: %s\nQuilometragem: %s\nVaalor da diária: %",marca,modelo,ano,quilometragem);
+    }
+
+    // Cada veículo deve ter sua própria regra para o cálculo do valor da locação
+    public Double calcularValorLocacao(Integer numeroDias) {
+        return this.getValorDiaria()*numeroDias;
+    }
+
+
+    // Getters
+
+    // Getters
+    public UUID getIdVeiculo(){
+        return this.idVeiculo;
+    }
+
+    public String getPlaca(){
+        return this.placa;
+    }
+
+    public String getMarca(){
+        return this.marca;
+    }
+
+    public String getModelo(){
+        return this.modelo;
+    }
+
+    public String getAno(){
+        return this.ano;
+    }
+
+    public String getQuilometragem(){
+        return this.quilometragem;
+    }
+
+    public Double getValorDiaria(){
+        return this.valorDiaria;
+    }
+
+    // Equivalente a getSituacao
+    public boolean getDisponibilidade(){
+        return this.situacaoVeiculo == Situacao.DISPONIVEL;
+    }
+
+    // Setters
+
+    public void setPlaca(String novaPlaca){
+        this.placa = novaPlaca;
+    }
+
+    public void setMarca(String novaMarca){
+        this.marca = novaMarca;
+    }
+
+    public void setModelo(String novoModelo){
+        this.modelo = novoModelo;
+    }
+
+    public void setAno(String novoAno){
+        this.ano = novoAno;
+    }
+
+    public void setAtualizarQuilometragem(String novaQuilometragem){
+        this.quilometragem = novaQuilometragem;
+    }
+
+    public void setValorDiaria(Double novoValorDiaria){
+        this.valorDiaria = novoValorDiaria;
+    }
+
+    public void setAlterarSituacao(Situacao novaSituacao){
+        this.situacaoVeiculo = novaSituacao;
+    }
+
+}

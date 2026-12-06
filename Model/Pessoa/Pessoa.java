@@ -1,0 +1,69 @@
+package Locadora.br.uema.locadora.Model.Pessoa;
+
+import java.io.Serializable;
+import java.util.UUID;
+
+public class Pessoa implements Serializable{
+
+    private final UUID idPessoa;
+    private String nomePessoa;
+    private String telefone;
+    private String email;
+    private String endereco;
+
+    // Construtor do Método
+
+    public Pessoa (String nomePessoa, String telefone,String email, String endereco){
+        // Atribui um idUnico a pessoa
+        this.idPessoa = UUID.randomUUID();
+        this.nomePessoa = nomePessoa;
+        this.telefone = telefone;
+        this.email = email;
+        this.endereco = endereco;
+    }
+
+    // Construtor vazio com apenas o ID para herança
+    public Pessoa(){
+        this.idPessoa = UUID.randomUUID();
+    };
+
+
+    // Getters
+    UUID getIdPessoa(){
+        return this.idPessoa;
+    }
+
+    String getNomePessoa(){
+        return this.nomePessoa;
+    }
+
+    String getTelefone(){
+        return this.telefone;
+    }
+
+    String getEmail(){
+        return this.email;
+    }
+
+    String getEndereco(){
+        return this.endereco;
+    }
+
+    // Setters
+    void setNomePessoa(String novoNome){
+        this.nomePessoa= novoNome;
+    }
+
+    void setTelefone(String novoTelefone){
+        this.telefone = novoTelefone;
+    }
+
+    void setEmail(String novoEmail){
+        this.email = novoEmail;
+    }
+
+    void setEndereco(String novoEndereco){
+        this.endereco = novoEndereco;
+    }
+
+}

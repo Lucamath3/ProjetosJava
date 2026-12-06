@@ -1,0 +1,46 @@
+package Locadora.br.uema.locadora.Model.Pessoa;
+
+import java.time.LocalDate;
+
+import Locadora.br.uema.locadora.Enums.SituacaoCadastro;
+
+public abstract class Cliente extends Pessoa {
+
+    private LocalDate dataCadastro;
+    private SituacaoCadastro situacaoCadastro;
+
+    // Construtor vazio
+    public Cliente() {
+        super(); //Sobrescreve o construtor da classe Pessoa
+    }
+
+    // Construtor completo utilizando o contrutor herdado de Pessoa
+    public Cliente(String nomePessoa, String telefone, String email, 
+                   String endereco, LocalDate dataCadastro, SituacaoCadastro situacaoCadastro) {
+        super(nomePessoa, telefone, email, endereco);
+        this.dataCadastro = dataCadastro;
+        this.situacaoCadastro = situacaoCadastro;
+    }
+
+    // Getters 
+    public LocalDate getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public SituacaoCadastro getSituacaoCadastro() {
+        return situacaoCadastro;
+    }
+
+    // Método abstrato que retornará o CPF ou CNPJ
+    public abstract String getDocumentoIdentificacao();
+
+    // Setters
+
+    public void setDataCadastro(LocalDate dataCadastro) {
+        this.dataCadastro = dataCadastro;
+    }
+
+    public void setSituacaoCadastro(SituacaoCadastro situacaoCadastro) {
+        this.situacaoCadastro = situacaoCadastro;
+    }
+}
