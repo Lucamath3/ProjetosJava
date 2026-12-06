@@ -1,4 +1,4 @@
-package Locadora.br.uema.locadora.Enums;
+package br.uema.locadora.Enums;
 
 public enum Situacao {
 

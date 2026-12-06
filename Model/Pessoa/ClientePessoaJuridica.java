@@ -1,4 +1,4 @@
-package Locadora.br.uema.locadora.Model.Pessoa;
+package  br.uema.locadora.Model.Pessoa;
 
 public class ClientePessoaJuridica extends Cliente {
 

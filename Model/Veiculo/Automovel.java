@@ -1,6 +1,6 @@
-package Locadora.br.uema.locadora.Model.Veiculo;
+package br.uema.locadora.Model.Veiculo;
 
-import Locadora.br.uema.locadora.Enums.TipoCambio;
+import br.uema.locadora.Enums.TipoCambio;
 
 public class Automovel extends Veiculo {
 

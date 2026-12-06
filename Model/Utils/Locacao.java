@@ -1,15 +1,14 @@
-package Locadora.br.uema.locadora.Model.Utils;
+package br.uema.locadora.Model.Utils;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
-import Locadora.br.uema.locadora.Enums.Situacao;
-import Locadora.br.uema.locadora.Enums.SituacaoLocacao;
-import Locadora.br.uema.locadora.Model.Pessoa.Cliente;
-import Locadora.br.uema.locadora.Model.Pessoa.Funcionario;
-import Locadora.br.uema.locadora.Model.Veiculo.Veiculo;
+import br.uema.locadora.Enums.SituacaoLocacao;
+import br.uema.locadora.Model.Pessoa.Cliente;
+import br.uema.locadora.Model.Pessoa.Funcionario;
+import br.uema.locadora.Model.Veiculo.Veiculo;
 
 
 public class Locacao implements Serializable {
@@ -49,8 +48,8 @@ public class Locacao implements Serializable {
         this.situacao = SituacaoLocacao.ATIVA;
 
         // Atualiza status do veículo e calcula o valor inicial previsto
-        this.veiculo.setAlterarSituacao(Situacao.ALUGADO);
         this.valorTotal = calcularValorPrevisto();
+        this.veiculo.locar();
     }
 
     // --- Regras de Negócio ---
@@ -72,8 +71,6 @@ public class Locacao implements Serializable {
             throw new IllegalArgumentException("A data de devolução não pode ser anterior à retirada.");
         }
 
-        this.dataDevolucaoReal = dataDevolucaoReal;
-
         // Calcula dias efetivos de uso
         long diasReais = Math.max(1, ChronoUnit.DAYS.between(dataRetirada, dataDevolucaoReal));
         double valorBase = veiculo.calcularValorLocacao((int) diasReais);
@@ -85,12 +82,13 @@ public class Locacao implements Serializable {
             multaAtraso = (diasAtraso * veiculo.getValorDiaria()) * 0.20;
         }
 
+        this.veiculo.devolver();
+        this.dataDevolucaoReal = dataDevolucaoReal;
         this.valorTotal = valorBase + multaAtraso;
         this.situacao = SituacaoLocacao.FINALIZADA;
 
         // Atualiza quilometragem e libera o veículo novamente
         this.veiculo.setAtualizarQuilometragem(novaQuilometragem);
-        this.veiculo.setAlterarSituacao(Situacao.DISPONIVEL);
 
         return this.valorTotal;
     }
@@ -99,8 +97,8 @@ public class Locacao implements Serializable {
         if (this.situacao != SituacaoLocacao.ATIVA) {
             throw new IllegalStateException("Apenas locações ativas podem ser canceladas.");
         }
+        this.veiculo.devolver();
         this.situacao = SituacaoLocacao.CANCELADA;
-        this.veiculo.setAlterarSituacao(Situacao.DISPONIVEL);
     }
 
     // --- Getters e Setters ---

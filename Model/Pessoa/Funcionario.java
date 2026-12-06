@@ -1,6 +1,6 @@
-package Locadora.br.uema.locadora.Model.Pessoa;
+package  br.uema.locadora.Model.Pessoa;
 
-import Locadora.br.uema.locadora.Enums.CargoFuncionario;
+import  br.uema.locadora.Enums.CargoFuncionario;
 
 public class Funcionario extends Pessoa {
 

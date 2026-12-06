@@ -1,4 +1,4 @@
-package Locadora.br.uema.locadora.Model.Veiculo;
+package br.uema.locadora.Model.Veiculo;
 
 public class Utilitario extends Veiculo{
 

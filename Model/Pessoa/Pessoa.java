@@ -1,4 +1,4 @@
-package Locadora.br.uema.locadora.Model.Pessoa;
+package br.uema.locadora.Model.Pessoa;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -29,40 +29,40 @@ public class Pessoa implements Serializable{
 
 
     // Getters
-    UUID getIdPessoa(){
+    public UUID getIdPessoa(){
         return this.idPessoa;
     }
 
-    String getNomePessoa(){
+    public String getNomePessoa(){
         return this.nomePessoa;
     }
 
-    String getTelefone(){
+    public String getTelefone(){
         return this.telefone;
     }
 
-    String getEmail(){
+    public String getEmail(){
         return this.email;
     }
 
-    String getEndereco(){
+    public String getEndereco(){
         return this.endereco;
     }
 
     // Setters
-    void setNomePessoa(String novoNome){
+    public void setNomePessoa(String novoNome){
         this.nomePessoa= novoNome;
     }
 
-    void setTelefone(String novoTelefone){
+    public void setTelefone(String novoTelefone){
         this.telefone = novoTelefone;
     }
 
-    void setEmail(String novoEmail){
+    public void setEmail(String novoEmail){
         this.email = novoEmail;
     }
 
-    void setEndereco(String novoEndereco){
+    public void setEndereco(String novoEndereco){
         this.endereco = novoEndereco;
     }
 

@@ -1,4 +1,4 @@
-package Locadora.br.uema.locadora.Model.Utils;
+package br.uema.locadora.Model.Utils;
 
 import java.io.Serializable;
 

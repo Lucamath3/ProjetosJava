@@ -1,6 +1,6 @@
-package Locadora.br.uema.locadora.Model.Veiculo;
+package br.uema.locadora.Model.Veiculo;
 
-import Locadora.br.uema.locadora.Enums.TipoPartida;
+import br.uema.locadora.Enums.TipoPartida;
 
 public class Motocicleta extends Veiculo {
 

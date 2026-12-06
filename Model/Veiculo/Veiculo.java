@@ -1,12 +1,13 @@
-package Locadora.br.uema.locadora.Model.Veiculo;
+package br.uema.locadora.Model.Veiculo;
 
 import java.io.Serializable;
 import java.util.UUID;
 
-import Locadora.br.uema.locadora.Enums.Situacao;
-import Locadora.br.uema.locadora.Enums.SituacaoLocacao;
+import br.uema.locadora.Enums.Situacao;
+import br.uema.locadora.Enums.SituacaoLocacao;
+import br.uema.locadora.Interfaces.Locavel;
 
-public abstract class Veiculo implements Serializable{
+public abstract class Veiculo implements Serializable, Locavel{
     
     private final UUID idVeiculo;
     private String placa;
@@ -83,9 +84,30 @@ public abstract class Veiculo implements Serializable{
         return this.valorDiaria;
     }
 
-    // Equivalente a getSituacao
-    public boolean getDisponibilidade(){
+    @Override
+    public boolean estaDisponivel() {
         return this.situacaoVeiculo == Situacao.DISPONIVEL;
+    }
+
+    @Override
+    public void locar() {
+        if (!estaDisponivel()) {
+            throw new IllegalStateException("O veículo não está disponível para locação.");
+        }
+        this.situacaoVeiculo = Situacao.ALUGADO;
+    }
+
+    @Override
+    public void devolver() {
+        if (this.situacaoVeiculo != Situacao.ALUGADO) {
+            throw new IllegalStateException("O veículo não está alugado.");
+        }
+        this.situacaoVeiculo = Situacao.DISPONIVEL;
+    }
+
+    // Mantém a consulta existente para os demais componentes.
+    public boolean getDisponibilidade(){
+        return estaDisponivel();
     }
 
     // Setters
