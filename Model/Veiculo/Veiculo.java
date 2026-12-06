@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.UUID;
 
 import Locadora.br.uema.locadora.Enums.Situacao;
+import Locadora.br.uema.locadora.Enums.SituacaoLocacao;
 
 public abstract class Veiculo implements Serializable{
     
@@ -12,15 +13,16 @@ public abstract class Veiculo implements Serializable{
     private String marca;
     private String modelo;
     private String ano;
-    private String quilometragem;
+    private double quilometragem;
     private Double valorDiaria;
     private Situacao situacaoVeiculo;
+    private SituacaoLocacao situacaoLocacaoVeiculo;
 
     // Construtor da classe Veículo
 
     public Veiculo(String placa, String marca, String modelo, String ano,
-                   String quilometragem, Double valorDiaria, 
-                   Situacao situacaoVeiculo){
+                   double quilometragem, Double valorDiaria, 
+                   Situacao situacaoVeiculo, SituacaoLocacao situacaoLocacao){
         this.idVeiculo = UUID.randomUUID();
         this.placa = placa;
         this.marca = marca;
@@ -29,6 +31,7 @@ public abstract class Veiculo implements Serializable{
         this.quilometragem = quilometragem;
         this.valorDiaria = valorDiaria;
         this.situacaoVeiculo = situacaoVeiculo;
+        this.situacaoLocacaoVeiculo = situacaoLocacaoVeiculo;
     }
 
     // Construtor vazio com apenas o ID para herança
@@ -72,7 +75,7 @@ public abstract class Veiculo implements Serializable{
         return this.ano;
     }
 
-    public String getQuilometragem(){
+    public double getQuilometragem(){
         return this.quilometragem;
     }
 
@@ -103,7 +106,7 @@ public abstract class Veiculo implements Serializable{
         this.ano = novoAno;
     }
 
-    public void setAtualizarQuilometragem(String novaQuilometragem){
+    public void setAtualizarQuilometragem(double novaQuilometragem){
         this.quilometragem = novaQuilometragem;
     }
 
@@ -113,6 +116,10 @@ public abstract class Veiculo implements Serializable{
 
     public void setAlterarSituacao(Situacao novaSituacao){
         this.situacaoVeiculo = novaSituacao;
+    }
+
+    public void setAlterarSituacaoLocacao(SituacaoLocacao novaSituacao){
+        this.situacaoLocacaoVeiculo = novaSituacao;
     }
 
 }
