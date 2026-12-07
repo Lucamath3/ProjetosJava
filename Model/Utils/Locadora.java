@@ -59,10 +59,10 @@ public class Locadora implements Serializable {
     public Locacao realizarLocacao(Cliente cliente, Veiculo veiculo, Funcionario funcionario,
             LocalDate dataRetirada, LocalDate dataDevolucaoPrevista) {
         if (!clientes.contains(cliente) || !funcionarios.contains(funcionario)
-                || veiculo == null || frota.buscarVeiculo(veiculo.getIdVeiculo()) != veiculo) {
+                || veiculo == null || frota.buscarVeiculo(veiculo.getPlaca()) != veiculo) {
             throw new IllegalArgumentException("Cliente, funcionário e veículo devem estar cadastrados na locadora.");
         }
-        if (locacoes.stream().anyMatch(l -> l.getVeiculo().getIdVeiculo().equals(veiculo.getIdVeiculo())
+        if (locacoes.stream().anyMatch(l -> frota.buscarVeiculo(l.getVeiculo().getPlaca()) == veiculo
                 && l.getSituacao() == SituacaoLocacao.ATIVA))
             throw new IllegalStateException("O veículo já possui uma locação ativa.");
         if (cliente.getSituacaoCadastro() != SituacaoCadastro.ATIVO || funcionario.getSituacaoCadastro() != SituacaoCadastro.ATIVO)

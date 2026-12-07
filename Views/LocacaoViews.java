@@ -14,6 +14,7 @@ import br.uema.locadora.Model.Utils.AvaliacaoVistoria;
 import br.uema.locadora.Model.Utils.CustoAdicional;
 import br.uema.locadora.Services.LocacaoService;
 import br.uema.locadora.Enums.Situacao;
+import br.uema.locadora.Enums.TipoItemVistoria;
 
 public class LocacaoViews {
     private final LocacaoService service;
@@ -83,8 +84,10 @@ public class LocacaoViews {
     private AvaliacaoVistoria lerVistoria(boolean devolucao) {
         List<String> avaliacoes = new ArrayList<>();
         System.out.println(devolucao ? "Vistoria de devolução:" : "Vistoria de retirada:");
-        for (int i = 0; i < 5; i++)
-            avaliacoes.add(ler(AvaliacaoVistoria.ITENS.get(i) + " (BOM/REGULAR/DANIFICADO): ").toUpperCase(Locale.ROOT));
+        for (TipoItemVistoria item : TipoItemVistoria.values()) {
+            if (item != TipoItemVistoria.COMBUSTIVEL)
+                avaliacoes.add(ler(item.getDescricao() + " (BOM/REGULAR/DANIFICADO): ").toUpperCase(Locale.ROOT));
+        }
         avaliacoes.add(ler("Combustível (0 a 100%): "));
         String observacao = ler("Observações (opcional): ");
         String danos = devolucao ? ler("Danos identificados (opcional): ") : "";

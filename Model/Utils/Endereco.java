@@ -2,7 +2,11 @@ package br.uema.locadora.Model.Utils;
 
 import java.io.Serializable;
 
-public class Endereco implements Serializable {
+/**
+ * Classe responsável pelo endereçamento 
+ * Endereco
+ */
+public class Endereco {
 
     private String rua;
     private String bairro;

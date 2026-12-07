@@ -19,6 +19,7 @@ import java.math.RoundingMode;
 
 import br.uema.locadora.Enums.Situacao;
 import br.uema.locadora.Enums.SituacaoLocacao;
+import br.uema.locadora.Enums.TipoItemVistoria;
 import br.uema.locadora.Model.Utils.Arquivo;
 import br.uema.locadora.Model.Utils.AvaliacaoVistoria;
 import br.uema.locadora.Model.Utils.Locacao;
@@ -187,8 +188,8 @@ public class LocacaoRepository {
     private String descrever(String[] c, int inicio) {
         if (c.length < inicio + 6 || c[inicio].isEmpty()) return "Itens individuais não registrados.\n";
         StringBuilder texto = new StringBuilder();
-        for (int i = 0; i < 6; i++) texto.append(AvaliacaoVistoria.ITENS.get(i)).append(": ")
-                .append(c[inicio + i]).append(i == 5 ? "%\n" : "\n");
+        for (TipoItemVistoria item : TipoItemVistoria.values()) texto.append(item.getDescricao()).append(": ")
+                .append(c[inicio + item.ordinal()]).append(item == TipoItemVistoria.COMBUSTIVEL ? "%\n" : "\n");
         return texto.toString();
     }
 

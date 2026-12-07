@@ -14,8 +14,14 @@ import br.uema.locadora.Services.LocacaoService;
 import br.uema.locadora.Services.PagamentoService;
 import br.uema.locadora.Services.RelatorioService;
 
-/** Ponto de entrada da aplicação e menu para acessar os módulos. */
+/**
+ * Ponto de entrada da aplicação e menu para acessar os módulos.
+ * MenuPrincipal
+ */
 public class MenuPrincipal {
+    
+    // Variáveis de classe 
+    // Injeção de dependências na classe do Menu principal
     private final Scanner entrada;
     private final ClienteViews clientes;
     private final FuncionarioViews funcionarios;
@@ -25,6 +31,7 @@ public class MenuPrincipal {
     private final ManutencaoViews manutencao;
     private final RelatorioViews relatorios;
 
+    // Construtor da classe do Menu principal
     public MenuPrincipal(Scanner entrada, ClienteViews clientes) {
         this.entrada = entrada;
         this.clientes = clientes;
@@ -41,6 +48,7 @@ public class MenuPrincipal {
                 veiculoService, pagamentoService, new LocacaoRepository()), entrada);
     }
 
+    // Método Principal do Projeto
     public static void main(String[] args) {
         try (Scanner entrada = new Scanner(System.in)) {
             ClienteService service = new ClienteService(new ClienteRepository());
@@ -48,6 +56,7 @@ public class MenuPrincipal {
         }
     }
 
+    // Método que inicia o fluxo de menus e controle de fluxo com as demais classes
     public void executar() {
         while (true) {
             System.out.println("\n=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+");

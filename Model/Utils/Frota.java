@@ -6,30 +6,43 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.UUID;
 
 import br.uema.locadora.Interfaces.Repositorio;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Enums.Situacao;
 import br.uema.locadora.Enums.SituacaoLocacao;
 
-public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
+
+/**
+ * Classe que reune métodos de validação dos veículos e CRUD.
+ * Frota
+ */
+public class Frota implements Repositorio<Veiculo, String> {
+    
+    // Variáveis da classe
     private final List<Veiculo> veiculos = new ArrayList<>();
     private final List<Locacao> locacoes = new ArrayList<>();
 
-    void registrarLocacao(Locacao locacao) { locacoes.add(locacao); }
+    /**
+     * Registra uma locação
+     * @param locacao
+     */
+    void registrarLocacao(Locacao locacao) { 
+        locacoes.add(locacao); 
+    }
 
     @Override
     public boolean salvar(Veiculo veiculo) {
         Objects.requireNonNull(veiculo, "O veículo é obrigatório.");
-        if (buscarVeiculo(veiculo.getIdVeiculo()) != null || placaEmUso(veiculo)) return false;
+        if (buscarVeiculo(veiculo.getPlaca()) != null) 
+            return false;
         adicionarVeiculo(veiculo);
         return true;
     }
 
     @Override
-    public Optional<Veiculo> buscarPorId(UUID id) {
-        return Optional.ofNullable(buscarVeiculo(id));
+    public Optional<Veiculo> buscarPorId(String placa) {
+        return Optional.ofNullable(buscarVeiculo(placa));
     }
 
     @Override
@@ -40,9 +53,8 @@ public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
     @Override
     public boolean atualizar(Veiculo veiculo) {
         Objects.requireNonNull(veiculo, "O veículo é obrigatório.");
-        if (placaEmUso(veiculo)) return false;
         for (int i = 0; i < veiculos.size(); i++) {
-            if (veiculos.get(i).getIdVeiculo().equals(veiculo.getIdVeiculo())) {
+            if (mesmaPlaca(veiculos.get(i).getPlaca(), veiculo.getPlaca())) {
                 veiculos.set(i, veiculo);
                 return true;
             }
@@ -51,14 +63,14 @@ public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
     }
 
     @Override
-    public boolean remover(UUID id) {
-        Veiculo veiculo = buscarVeiculo(id);
+    public boolean remover(String placa) {
+        Veiculo veiculo = buscarVeiculo(placa);
         return veiculo != null && removerVeiculo(veiculo);
     }
 
     public void adicionarVeiculo(Veiculo veiculo) {
         Objects.requireNonNull(veiculo, "O veículo é obrigatório.");
-        if (buscarVeiculo(veiculo.getIdVeiculo()) != null || placaEmUso(veiculo)) {
+        if (buscarVeiculo(veiculo.getPlaca()) != null) {
             throw new IllegalArgumentException("O veículo ou a placa já pertence à frota.");
         }
         veiculos.add(veiculo);
@@ -66,8 +78,8 @@ public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
 
     public boolean removerVeiculo(Veiculo veiculo) {
         if (veiculo != null && veiculos.contains(veiculo)
-                && locacoes.stream().anyMatch(l -> l.getVeiculo().getIdVeiculo().equals(veiculo.getIdVeiculo()))) {
-            if (locacoes.stream().anyMatch(l -> l.getVeiculo().getIdVeiculo().equals(veiculo.getIdVeiculo())
+                && locacoes.stream().anyMatch(l -> mesmaPlaca(l.getVeiculo().getPlaca(), veiculo.getPlaca()))) {
+            if (locacoes.stream().anyMatch(l -> mesmaPlaca(l.getVeiculo().getPlaca(), veiculo.getPlaca())
                     && l.getSituacao() == SituacaoLocacao.ATIVA)) return false;
             veiculo.setAlterarSituacao(Situacao.INATIVO);
             return true;
@@ -75,9 +87,10 @@ public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
         return veiculos.remove(veiculo);
     }
 
-    public Veiculo buscarVeiculo(UUID idVeiculo) {
+    public Veiculo buscarVeiculo(String placa) {
+        Objects.requireNonNull(placa, "A placa é obrigatória.");
         for (Veiculo veiculo : veiculos) {
-            if (veiculo.getIdVeiculo().equals(idVeiculo))
+            if (mesmaPlaca(veiculo.getPlaca(), placa))
                 return veiculo;
         }
         return null;
@@ -96,10 +109,8 @@ public class Frota implements Serializable, Repositorio<Veiculo, UUID> {
         return Collections.unmodifiableList(disponiveis);
     }
 
-    private boolean placaEmUso(Veiculo veiculo) {
-        String placa = Objects.requireNonNull(veiculo.getPlaca(), "A placa é obrigatória.")
-                .replace("-", "").trim();
-        return veiculos.stream().anyMatch(outro -> !outro.getIdVeiculo().equals(veiculo.getIdVeiculo())
-                && outro.getPlaca().replace("-", "").trim().equalsIgnoreCase(placa));
+    private boolean mesmaPlaca(String primeira, String segunda) {
+        return Objects.requireNonNull(primeira, "A placa é obrigatória.").replace("-", "").trim()
+                .equalsIgnoreCase(Objects.requireNonNull(segunda, "A placa é obrigatória.").replace("-", "").trim());
     }
 }
