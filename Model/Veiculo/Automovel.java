@@ -12,6 +12,13 @@ public class Automovel extends Veiculo {
         super();
     }
 
+    public Automovel(java.util.UUID id) { super(id); }
+
+    @Override
+    public Double calcularValorLocacao(Integer numeroDias) {
+        return getValorDiaria() * numeroDias;
+    }
+
     public Automovel(Integer quantidadePortas, Integer quantidadePassageiros, 
         TipoCambio tipoCambio){
         this.quantidadePassageiros = quantidadePassageiros;
@@ -21,29 +28,29 @@ public class Automovel extends Veiculo {
 
     // Getters
 
-    Integer getQuantidadePortas(){
+    public Integer getQuantidadePortas(){
         return this.quantidadePortas;
     }
 
-    Integer getQuantiadePassageiros(){
+    public Integer getQuantiadePassageiros(){
         return this.quantidadePassageiros;
     }
 
-    TipoCambio getTipoCambio(){
+    public TipoCambio getTipoCambio(){
         return this.tipoCambio;
     }
 
     // Setters
     
-    void setQuantidadePortaas(Integer quantidadePortas){
+    public void setQuantidadePortaas(Integer quantidadePortas){
         this.quantidadePortas = quantidadePortas;
     }
 
-    void setQuantidadePassageiros(Integer quantidaePassgeiros){
+    public void setQuantidadePassageiros(Integer quantidaePassgeiros){
         this.quantidadePassageiros = quantidaePassgeiros;
     }
 
-    void setTipoCambio(TipoCambio tipoCambio){
+    public void setTipoCambio(TipoCambio tipoCambio){
         this.tipoCambio = tipoCambio;
     }
 

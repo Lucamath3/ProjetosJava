@@ -3,16 +3,42 @@ package br.uema.locadora.Views;
 import java.util.Scanner;
 
 import br.uema.locadora.Repository.ClienteRepository;
+import br.uema.locadora.Repository.FuncionarioRepository;
+import br.uema.locadora.Repository.VeiculoRepository;
+import br.uema.locadora.Repository.LocacaoRepository;
+import br.uema.locadora.Repository.PagamentoRepository;
 import br.uema.locadora.Services.ClienteService;
+import br.uema.locadora.Services.FuncionarioService;
+import br.uema.locadora.Services.VeiculoService;
+import br.uema.locadora.Services.LocacaoService;
+import br.uema.locadora.Services.PagamentoService;
+import br.uema.locadora.Services.RelatorioService;
 
 /** Ponto de entrada da aplicação e menu para acessar os módulos. */
 public class MenuPrincipal {
     private final Scanner entrada;
     private final ClienteViews clientes;
+    private final FuncionarioViews funcionarios;
+    private final VeiculoViews veiculos;
+    private final LocacaoViews locacoes;
+    private final PagamentoViews pagamentos;
+    private final ManutencaoViews manutencao;
+    private final RelatorioViews relatorios;
 
     public MenuPrincipal(Scanner entrada, ClienteViews clientes) {
         this.entrada = entrada;
         this.clientes = clientes;
+        FuncionarioService funcionarioService = new FuncionarioService(new FuncionarioRepository());
+        VeiculoService veiculoService = new VeiculoService(new VeiculoRepository());
+        this.funcionarios = new FuncionarioViews(funcionarioService, entrada);
+        this.veiculos = new VeiculoViews(veiculoService, entrada);
+        this.manutencao = new ManutencaoViews(veiculoService, entrada);
+        this.locacoes = new LocacaoViews(new LocacaoService(new ClienteService(new ClienteRepository()),
+                funcionarioService, veiculoService, new LocacaoRepository()), entrada);
+        PagamentoService pagamentoService = new PagamentoService(new LocacaoRepository(), new PagamentoRepository());
+        this.pagamentos = new PagamentoViews(pagamentoService, entrada);
+        this.relatorios = new RelatorioViews(new RelatorioService(new ClienteService(new ClienteRepository()),
+                veiculoService, pagamentoService, new LocacaoRepository()), entrada);
     }
 
     public static void main(String[] args) {
@@ -45,14 +71,28 @@ public class MenuPrincipal {
                     clientes.executar();
                     break;
                 case "2":
+                    funcionarios.executar();
+                    break;
                 case "3":
+                    veiculos.executar();
+                    break;
                 case "4":
+                    locacoes.executar();
+                    break;
                 case "5":
+                    locacoes.devolver();
+                    break;
                 case "6":
+                    locacoes.listarVistorias();
+                    break;
                 case "7":
+                    pagamentos.executar();
+                    break;
                 case "8":
+                    manutencao.executar();
+                    break;
                 case "9":
-                    System.out.println("Funcionalidade ainda não implementada.");
+                    relatorios.executar();
                     break;
                 case "10":
                     System.out.println("Sistema encerrado.");

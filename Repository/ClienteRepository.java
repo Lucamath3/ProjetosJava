@@ -17,13 +17,14 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import br.uema.locadora.Enums.SituacaoCadastro;
+import br.uema.locadora.Interfaces.Repositorio;
 import br.uema.locadora.Model.Pessoa.Cliente;
 import br.uema.locadora.Model.Pessoa.ClientePessoaFisica;
 import br.uema.locadora.Model.Pessoa.ClientePessoaJuridica;
 import br.uema.locadora.Model.Utils.Arquivo;
 
 /** Persiste uma linha por cliente em um arquivo para cada tipo de pessoa. */
-public class ClienteRepository {
+public class ClienteRepository implements Repositorio<Cliente, UUID> {
     private final Path base;
 
     public ClienteRepository() {
@@ -35,21 +36,24 @@ public class ClienteRepository {
     }
 
     public boolean cadastrarClientePessoaFisica(ClientePessoaFisica cliente) {
-        return cadastrar(cliente);
+        return salvar(cliente);
     }
 
     public boolean cadastrarClientePessoaJuridica(ClientePessoaJuridica cliente) {
-        return cadastrar(cliente);
+        return salvar(cliente);
     }
 
-    private boolean cadastrar(Cliente cliente) {
-        if (buscarPorId(cliente.getIdPessoa()).isPresent() || documentoEmUso(cliente)) return false;
+    @Override
+    public boolean salvar(Cliente cliente) {
+        if (buscarPorId(cliente.getIdPessoa()).isPresent() || documentoEmUso(cliente))
+            return false;
         List<Cliente> clientes = lerArquivo(caminho(cliente), cliente instanceof ClientePessoaFisica);
         clientes.add(cliente);
         gravarClientes(caminho(cliente), clientes);
         return true;
     }
 
+    @Override
     public Optional<Cliente> buscarPorId(UUID id) {
         Objects.requireNonNull(id, "ID obrigatório");
         return listarTodos().stream().filter(cliente -> cliente.getIdPessoa().equals(id)).findFirst();
@@ -62,6 +66,7 @@ public class ClienteRepository {
                 .findFirst();
     }
 
+    @Override
     public List<Cliente> listarTodos() {
         migrarArquivosAntigos(true);
         migrarArquivosAntigos(false);
@@ -70,9 +75,11 @@ public class ClienteRepository {
         return clientes;
     }
 
+    @Override
     public boolean atualizar(Cliente cliente) {
         Optional<Cliente> existente = buscarPorId(cliente.getIdPessoa());
-        if (existente.isEmpty() || existente.get().getClass() != cliente.getClass() || documentoEmUso(cliente)) return false;
+        if (existente.isEmpty() || existente.get().getClass() != cliente.getClass() || documentoEmUso(cliente))
+            return false;
         Path arquivo = caminho(cliente);
         List<Cliente> clientes = lerArquivo(arquivo, cliente instanceof ClientePessoaFisica);
         for (int i = 0; i < clientes.size(); i++) {
@@ -85,13 +92,20 @@ public class ClienteRepository {
         return false;
     }
 
+    @Override
     public boolean remover(UUID id) {
         Optional<Cliente> existente = buscarPorId(id);
-        if (existente.isEmpty()) return false;
+        if (existente.isEmpty())
+            return false;
         Cliente cliente = existente.get();
+        if (new LocacaoRepository(base).possuiLocacaoCliente(id)) {
+            cliente.setSituacaoCadastro(SituacaoCadastro.INATIVO);
+            return atualizar(cliente);
+        }
         Path arquivo = caminho(cliente);
         List<Cliente> clientes = lerArquivo(arquivo, cliente instanceof ClientePessoaFisica);
-        if (!clientes.removeIf(item -> item.getIdPessoa().equals(id))) return false;
+        if (!clientes.removeIf(item -> item.getIdPessoa().equals(id)))
+            return false;
         gravarClientes(arquivo, clientes);
         return true;
     }
@@ -115,25 +129,30 @@ public class ClienteRepository {
     private void migrarArquivosAntigos(boolean pessoaFisica) {
         String nome = pessoaFisica ? "ClientePessoaFisica" : "ClientePessoaJuridica";
         Path diretorio = base.resolve("db").resolve(nome);
-        if (Files.notExists(diretorio)) return;
+        if (Files.notExists(diretorio))
+            return;
         try {
             List<Path> antigos;
             try (Stream<Path> fluxo = Files.list(diretorio)) {
                 antigos = fluxo.filter(Files::isRegularFile).sorted().collect(Collectors.toList());
             }
-            if (antigos.isEmpty()) return;
+            if (antigos.isEmpty())
+                return;
             List<Cliente> clientes = lerArquivo(caminho(pessoaFisica), pessoaFisica);
             for (Path antigo : antigos) {
                 List<String> linhas = Arquivo.lerLinhas(antigo.toString());
-                if (linhas.size() != 1) throw new IllegalStateException("Cadastro antigo inválido em: " + antigo);
+                if (linhas.size() != 1)
+                    throw new IllegalStateException("Cadastro antigo inválido em: " + antigo);
                 Cliente migrado = lerCliente(linhas.get(0), pessoaFisica, antigo);
                 if (!antigo.getFileName().toString().equals(migrado.getIdPessoa().toString())) {
                     throw new IllegalStateException("ID não corresponde ao arquivo: " + antigo);
                 }
-                Optional<Cliente> existente = clientes.stream().filter(c -> c.getIdPessoa().equals(migrado.getIdPessoa())).findFirst();
+                Optional<Cliente> existente = clientes.stream()
+                        .filter(c -> c.getIdPessoa().equals(migrado.getIdPessoa())).findFirst();
                 if (existente.isPresent()) {
                     if (!existente.get().toCSV().equals(migrado.toCSV())) {
-                        throw new IllegalStateException("Cadastro antigo conflita com o arquivo consolidado: " + antigo);
+                        throw new IllegalStateException(
+                                "Cadastro antigo conflita com o arquivo consolidado: " + antigo);
                     }
                 } else {
                     clientes.add(migrado);
@@ -158,7 +177,8 @@ public class ClienteRepository {
     private Cliente lerCliente(String linha, boolean pessoaFisica, Path arquivo) {
         try {
             String[] campos = linha.split(";", -1);
-            if (campos.length != 10) throw new IllegalArgumentException("Quantidade de campos inválida");
+            if (campos.length != 10)
+                throw new IllegalArgumentException("Quantidade de campos inválida");
             UUID id = UUID.fromString(campos[0]);
             Cliente cliente = pessoaFisica
                     ? new ClientePessoaFisica(id, campos[7], campos[8], LocalDate.parse(campos[9]))
@@ -191,8 +211,11 @@ public class ClienteRepository {
             throw new UncheckedIOException("Erro ao gravar clientes em: " + arquivo, erro);
         } finally {
             if (temporario != null) {
-                try { Files.deleteIfExists(temporario); }
-                catch (IOException erro) { throw new UncheckedIOException("Erro ao remover arquivo temporário", erro); }
+                try {
+                    Files.deleteIfExists(temporario);
+                } catch (IOException erro) {
+                    throw new UncheckedIOException("Erro ao remover arquivo temporário", erro);
+                }
             }
         }
     }

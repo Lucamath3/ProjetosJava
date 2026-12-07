@@ -3,7 +3,6 @@ package br.uema.locadora.Services;
 import java.util.Objects;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import br.uema.locadora.Model.Pessoa.Cliente;
 import br.uema.locadora.Model.Pessoa.ClientePessoaFisica;
@@ -21,19 +20,16 @@ public class ClienteService {
     /** Retorna false quando os dados são inválidos ou o documento já está cadastrado. */
     public boolean cadastrarClientePessoaFisica(ClientePessoaFisica cliente) {
         return Validador.validarCliente(cliente)
-                && clienteRepository.cadastrarClientePessoaFisica(cliente);
+                && clienteRepository.salvar(cliente);
     }
 
     /** Retorna false quando os dados são inválidos ou o documento já está cadastrado. */
     public boolean cadastrarClientePessoaJuridica(ClientePessoaJuridica cliente) {
         return Validador.validarCliente(cliente)
-                && clienteRepository.cadastrarClientePessoaJuridica(cliente);
+                && clienteRepository.salvar(cliente);
     }
 
-    public Optional<Cliente> consultarCliente(UUID id) {
-        return clienteRepository.buscarPorId(id);
-    }
-
+ 
     public Optional<Cliente> consultarClientePorDocumento(String documento) {
         if (!Validador.validarCPF(documento) && !Validador.validarCNPJ(documento)) {
             throw new IllegalArgumentException("CPF ou CNPJ inválido.");
@@ -50,7 +46,9 @@ public class ClienteService {
         return Validador.validarCliente(cliente) && clienteRepository.atualizar(cliente);
     }
 
-    public boolean removerCliente(UUID id) {
-        return clienteRepository.remover(id);
+    public boolean removerCliente(String documento) {
+        return consultarClientePorDocumento(documento)
+                .map(cliente -> clienteRepository.remover(cliente.getIdPessoa()))
+                .orElse(false);
     }
 }

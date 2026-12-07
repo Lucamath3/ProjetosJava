@@ -11,6 +11,8 @@ public class Motocicleta extends Veiculo {
         super();
     }
 
+    public Motocicleta(java.util.UUID id) { super(id); }
+
     public Motocicleta(Integer cilindrada, TipoPartida tipoPartida){
         this.cilindrada = cilindrada;
         this.tipoPartida = tipoPartida;
@@ -18,8 +20,9 @@ public class Motocicleta extends Veiculo {
 
     // Método de valorLocação
     // Cada veículo deve ter sua própria regra para o cálculo do valor da locação
+    @Override
     public Double calcularValorLocacao(Integer numeroDias) {
-        return this.getValorDiaria()*numeroDias;
+        return getValorDiaria() * numeroDias * 0.90;
     }
 
     //Getters

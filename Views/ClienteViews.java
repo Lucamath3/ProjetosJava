@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
-import java.util.UUID;
 
 import br.uema.locadora.Enums.SituacaoCadastro;
 import br.uema.locadora.Model.Pessoa.Cliente;
@@ -64,7 +63,7 @@ public class ClienteViews {
                         break;
                     case "5":
                         System.out.println(
-                                service.removerCliente(lerId()) ? "Cliente removido." : "Cliente não encontrado.");
+                                service.removerCliente(ler("CPF ou CNPJ do cliente: ")) ? "Cliente removido ou inativado conforme seu histórico." : "Cliente não encontrado.");
                         break;
                     case "0":
                         return;
@@ -96,12 +95,12 @@ public class ClienteViews {
         boolean cadastrado = cliente instanceof ClientePessoaFisica
                 ? service.cadastrarClientePessoaFisica((ClientePessoaFisica) cliente)
                 : service.cadastrarClientePessoaJuridica((ClientePessoaJuridica) cliente);
-        System.out.println(cadastrado ? "Cliente cadastrado. ID: " + cliente.getIdPessoa()
+        System.out.println(cadastrado ? "Cliente cadastrado."
                 : "Dados inválidos ou documento já cadastrado.");
     }
 
     private void atualizar() {
-        Cliente cliente = service.consultarCliente(lerId()).orElse(null);
+        Cliente cliente = service.consultarClientePorDocumento(ler("CPF ou CNPJ do cliente: ")).orElse(null);
         if (cliente == null) {
             System.out.println("Cliente não encontrado.");
             return;
@@ -144,7 +143,7 @@ public class ClienteViews {
     }
 
     private void mostrar(Cliente cliente) {
-        System.out.println("\nID: " + cliente.getIdPessoa() + "\nNome: " + cliente.getNomePessoa()
+        System.out.println("\nNome: " + cliente.getNomePessoa()
                 + "\nDocumento: " + cliente.getDocumentoIdentificacao() + "\nTelefone: " + cliente.getTelefone()
                 + "\nE-mail: " + cliente.getEmail() + "\nEndereço: " + cliente.getEndereco()
                 + "\nCadastro: " + cliente.getDataCadastro() + "\nSituação: " + cliente.getSituacaoCadastro());
@@ -155,10 +154,6 @@ public class ClienteViews {
             ClientePessoaJuridica pj = (ClientePessoaJuridica) cliente;
             System.out.println("Razão social: " + pj.getRazaoSocial() + "\nResponsável: " + pj.getResponsavelLegal());
         }
-    }
-
-    private UUID lerId() {
-        return UUID.fromString(ler("ID do cliente: "));
     }
 
     private String ler(String mensagem) {

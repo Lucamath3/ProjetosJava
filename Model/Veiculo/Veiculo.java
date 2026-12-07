@@ -40,6 +40,10 @@ public abstract class Veiculo implements Serializable, Locavel{
         this.idVeiculo = UUID.randomUUID();
     };
 
+    protected Veiculo(UUID id) {
+        this.idVeiculo = java.util.Objects.requireNonNull(id);
+    }
+
     // Métodos Exigidos
 
     void exibirInformacoesVeiculo(){
@@ -48,9 +52,7 @@ public abstract class Veiculo implements Serializable, Locavel{
     }
 
     // Cada veículo deve ter sua própria regra para o cálculo do valor da locação
-    public Double calcularValorLocacao(Integer numeroDias) {
-        return this.getValorDiaria()*numeroDias;
-    }
+    public abstract Double calcularValorLocacao(Integer numeroDias);
 
 
     // Getters
@@ -82,6 +84,10 @@ public abstract class Veiculo implements Serializable, Locavel{
 
     public Double getValorDiaria(){
         return this.valorDiaria;
+    }
+
+    public Situacao getSituacaoVeiculo() {
+        return situacaoVeiculo;
     }
 
     @Override

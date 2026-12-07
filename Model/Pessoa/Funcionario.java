@@ -1,12 +1,19 @@
 package  br.uema.locadora.Model.Pessoa;
 
 import  br.uema.locadora.Enums.CargoFuncionario;
+import br.uema.locadora.Enums.SituacaoCadastro;
+import java.util.UUID;
 
 public class Funcionario extends Pessoa {
 
     private String matricula;
+    private String cpf;
     private CargoFuncionario cargoFuncionario;
     private Double salarioFuncionario;
+    private SituacaoCadastro situacaoCadastro = SituacaoCadastro.ATIVO;
+
+    public SituacaoCadastro getSituacaoCadastro() { return situacaoCadastro; }
+    public void setSituacaoCadastro(SituacaoCadastro situacao) { this.situacaoCadastro = java.util.Objects.requireNonNull(situacao); }
 
     // Construtor vazio
     public Funcionario() {
@@ -21,30 +28,50 @@ public class Funcionario extends Pessoa {
         this.salarioFuncionario = salarioFuncionario;
     }
 
+    public Funcionario(UUID id, String matricula, CargoFuncionario cargo, Double salario) {
+        super(id);
+        this.matricula = matricula;
+        this.cargoFuncionario = cargo;
+        this.salarioFuncionario = salario;
+    }
+
     // Getters
-    String getMatricula(){
+    public String getCPF() {
+        return cpf;
+    }
+
+    public void setCPF(String cpf) {
+        this.cpf = cpf;
+    }
+
+    public String getMatricula(){
         return this.matricula;
     }
 
-    CargoFuncionario getCargoFuncionario(){
+    public CargoFuncionario getCargoFuncionario(){
         return this.cargoFuncionario;
     }
 
-    Double getSalarioFuncionario(){
+    public Double getSalarioFuncionario(){
         return this.salarioFuncionario;
     }
 
     //Setters
 
-    void setNovaMatricula(String novaMatricula){
+    public void setNovaMatricula(String novaMatricula){
         this.matricula = novaMatricula;
     }
 
-    void setNovoCargo(CargoFuncionario novoCargo){
+    public void setNovoCargo(CargoFuncionario novoCargo){
         this.cargoFuncionario = novoCargo;
     }
 
-    void setNovoSalario(Double novoSalario){
+    public void setNovoSalario(Double novoSalario){
         this.salarioFuncionario = novoSalario;
+    }
+
+    @Override
+    public String toCSV() {
+        return super.toCSV() + ";" + matricula + ";" + cargoFuncionario + ";" + salarioFuncionario + ";" + (cpf == null ? "" : cpf) + ";" + situacaoCadastro;
     }
 }

@@ -9,6 +9,8 @@ public class Utilitario extends Veiculo{
         super();
     }
 
+    public Utilitario(java.util.UUID id) { super(id); }
+
     public Utilitario(Double capacidadeCarga, Double volumeArmazenamento){
         this.capacidadeCarga = capacidadeCarga;
         this.volumeArmazenamento = volumeArmazenamento;
@@ -16,8 +18,9 @@ public class Utilitario extends Veiculo{
 
     //Métodos
     // Cada veículo deve ter sua própria regra para o cálculo do valor da locação
+    @Override
     public Double calcularValorLocacao(Integer numeroDias) {
-        return this.getValorDiaria()*numeroDias;
+        return getValorDiaria() * numeroDias * 1.15;
     }
 
 

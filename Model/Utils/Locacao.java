@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
+import java.util.Objects;
 
 import br.uema.locadora.Enums.SituacaoLocacao;
 import br.uema.locadora.Model.Pessoa.Cliente;
@@ -23,12 +24,10 @@ public class Locacao implements Serializable {
     private LocalDate dataDevolucaoReal;
 
     private double valorTotal;
+    private final double tarifaContratada;
+    private final double diariaAplicada;
+    private final double valorContratado;
     private SituacaoLocacao situacao;
-
-    public Locacao() {
-        this.idLocacao = UUID.randomUUID();
-        this.situacao = SituacaoLocacao.ATIVA;
-    }
 
     public Locacao(Cliente cliente, Veiculo veiculo, Funcionario funcionario,
                    LocalDate dataRetirada, LocalDate dataDevolucaoPrevista) {
@@ -42,10 +41,13 @@ public class Locacao implements Serializable {
         this.idLocacao = UUID.randomUUID();
         this.cliente = cliente;
         this.veiculo = veiculo;
-        this.funcionario = funcionario;
+        this.funcionario = Objects.requireNonNull(funcionario, "O funcionário responsável é obrigatório.");
         this.dataRetirada = dataRetirada;
         this.dataDevolucaoPrevista = dataDevolucaoPrevista;
         this.situacao = SituacaoLocacao.ATIVA;
+        this.tarifaContratada = veiculo.getValorDiaria();
+        this.diariaAplicada = veiculo.calcularValorLocacao(1);
+        this.valorContratado = veiculo.calcularValorLocacao(calcularDiasPrevistos());
 
         // Atualiza status do veículo e calcula o valor inicial previsto
         this.valorTotal = calcularValorPrevisto();
@@ -60,7 +62,7 @@ public class Locacao implements Serializable {
     }
 
     public double calcularValorPrevisto() {
-        return veiculo.calcularValorLocacao(calcularDiasPrevistos());
+        return valorContratado;
     }
 
     public double finalizarLocacao(LocalDate dataDevolucaoReal, double novaQuilometragem) {
@@ -71,20 +73,16 @@ public class Locacao implements Serializable {
             throw new IllegalArgumentException("A data de devolução não pode ser anterior à retirada.");
         }
 
-        // Calcula dias efetivos de uso
-        long diasReais = Math.max(1, ChronoUnit.DAYS.between(dataRetirada, dataDevolucaoReal));
-        double valorBase = veiculo.calcularValorLocacao((int) diasReais);
-
-        // Aplica multa de 20% sobre as diárias excedentes em caso de atraso
-        double multaAtraso = 0.0;
+        double valorBase = calcularValorPrevisto();
+        double valorAtraso = 0.0;
         if (dataDevolucaoReal.isAfter(dataDevolucaoPrevista)) {
             long diasAtraso = ChronoUnit.DAYS.between(dataDevolucaoPrevista, dataDevolucaoReal);
-            multaAtraso = (diasAtraso * veiculo.getValorDiaria()) * 0.20;
+            valorAtraso = diariaAplicada * diasAtraso * 1.20;
         }
 
         this.veiculo.devolver();
         this.dataDevolucaoReal = dataDevolucaoReal;
-        this.valorTotal = valorBase + multaAtraso;
+        this.valorTotal = valorBase + valorAtraso;
         this.situacao = SituacaoLocacao.FINALIZADA;
 
         // Atualiza quilometragem e libera o veículo novamente
@@ -107,6 +105,8 @@ public class Locacao implements Serializable {
         return idLocacao;
     }
 
+    public double getTarifaContratada() { return tarifaContratada; }
+
     public Cliente getCliente() {
         return cliente;
     }
@@ -128,7 +128,7 @@ public class Locacao implements Serializable {
     }
 
     public void setFuncionario(Funcionario funcionario) {
-        this.funcionario = funcionario;
+        this.funcionario = Objects.requireNonNull(funcionario, "O funcionário responsável é obrigatório.");
     }
 
     public LocalDate getDataRetirada() {
