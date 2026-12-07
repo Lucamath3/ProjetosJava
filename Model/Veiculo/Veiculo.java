@@ -94,12 +94,12 @@ public abstract class Veiculo implements Serializable, Locavel{
         if (!estaDisponivel()) {
             throw new IllegalStateException("O veículo não está disponível para locação.");
         }
-        this.situacaoVeiculo = Situacao.ALUGADO;
+        this.situacaoVeiculo = Situacao.LOCADO;
     }
 
     @Override
     public void devolver() {
-        if (this.situacaoVeiculo != Situacao.ALUGADO) {
+        if (this.situacaoVeiculo != Situacao.LOCADO) {
             throw new IllegalStateException("O veículo não está alugado.");
         }
         this.situacaoVeiculo = Situacao.DISPONIVEL;

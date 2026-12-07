@@ -3,7 +3,7 @@ package br.uema.locadora.Model.Pessoa;
 import java.io.Serializable;
 import java.util.UUID;
 
-public class Pessoa implements Serializable{
+public class Pessoa implements Serializable {
 
     private final UUID idPessoa;
     private String nomePessoa;
@@ -13,7 +13,7 @@ public class Pessoa implements Serializable{
 
     // Construtor do Método
 
-    public Pessoa (String nomePessoa, String telefone,String email, String endereco){
+    public Pessoa(String nomePessoa, String telefone, String email, String endereco) {
         // Atribui um idUnico a pessoa
         this.idPessoa = UUID.randomUUID();
         this.nomePessoa = nomePessoa;
@@ -23,46 +23,60 @@ public class Pessoa implements Serializable{
     }
 
     // Construtor vazio com apenas o ID para herança
-    public Pessoa(){
+    public Pessoa() {
         this.idPessoa = UUID.randomUUID();
     };
 
+    protected Pessoa(UUID idPessoa) {
+        this.idPessoa = java.util.Objects.requireNonNull(idPessoa);
+    }
+
+    // Métodos
+
+    public String toCSV() {
+        return String.join(";",
+                this.idPessoa.toString(),
+                this.nomePessoa,
+                this.telefone,
+                this.email,
+                this.endereco);
+    }
 
     // Getters
-    public UUID getIdPessoa(){
+    public UUID getIdPessoa() {
         return this.idPessoa;
     }
 
-    public String getNomePessoa(){
+    public String getNomePessoa() {
         return this.nomePessoa;
     }
 
-    public String getTelefone(){
+    public String getTelefone() {
         return this.telefone;
     }
 
-    public String getEmail(){
+    public String getEmail() {
         return this.email;
     }
 
-    public String getEndereco(){
+    public String getEndereco() {
         return this.endereco;
     }
 
     // Setters
-    public void setNomePessoa(String novoNome){
-        this.nomePessoa= novoNome;
+    public void setNomePessoa(String novoNome) {
+        this.nomePessoa = novoNome;
     }
 
-    public void setTelefone(String novoTelefone){
+    public void setTelefone(String novoTelefone) {
         this.telefone = novoTelefone;
     }
 
-    public void setEmail(String novoEmail){
+    public void setEmail(String novoEmail) {
         this.email = novoEmail;
     }
 
-    public void setEndereco(String novoEndereco){
+    public void setEndereco(String novoEndereco) {
         this.endereco = novoEndereco;
     }
 

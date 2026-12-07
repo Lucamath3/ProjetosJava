@@ -1,5 +1,7 @@
 package  br.uema.locadora.Model.Pessoa;
 
+import java.util.UUID;
+
 public class ClientePessoaJuridica extends Cliente {
 
     private String cnpj;
@@ -20,6 +22,18 @@ public class ClientePessoaJuridica extends Cliente {
         this.responsavelLegal = responsavelLegal;
     }
 
+    public ClientePessoaJuridica(UUID idPessoa, String cnpj, String razaoSocial, String responsavelLegal) {
+        super(idPessoa);
+        this.cnpj = cnpj;
+        this.razaoSocial = razaoSocial;
+        this.responsavelLegal = responsavelLegal;
+    }
+
+    @Override
+    public String toCSV() {
+        return super.toCSV() + ";" + this.cnpj + ";" + this.razaoSocial + ";" + this.responsavelLegal;
+    }
+
     // Getters
 
     @Override
@@ -35,17 +49,21 @@ public class ClientePessoaJuridica extends Cliente {
         return this.responsavelLegal;
     }
 
+    public String getResponsavelLegal() {
+        return this.responsavelLegal;
+    }
+
 
     //Setters
-    void setCNPJ(String cnpj){
+    public void setCNPJ(String cnpj){
         this.cnpj = cnpj;
     }
 
-    void setRazaoSocial(String razaoSocial){
+    public void setRazaoSocial(String razaoSocial){
         this.razaoSocial = razaoSocial;
     }
 
-    void setResponsavelLegal(String responsavelLegal){
+    public void setResponsavelLegal(String responsavelLegal){
         this.responsavelLegal = responsavelLegal;
     }
 

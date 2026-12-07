@@ -1,53 +1,69 @@
 package br.uema.locadora.Model.Pessoa;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
-public class ClientePessoaFisica extends Cliente{
+public class ClientePessoaFisica extends Cliente {
 
     private String cpf;
     private String cnh;
     private LocalDate dataNascimento;
 
-    
-    public ClientePessoaFisica(){
+    public ClientePessoaFisica() {
         super();
     }
 
-    public ClientePessoaFisica(String cpf, String cnh, LocalDate dataNascimento){
+    public ClientePessoaFisica(String cpf, String cnh, LocalDate dataNascimento) {
         this.cpf = cpf;
         this.cnh = cnh;
         this.dataNascimento = dataNascimento;
     }
-    
-    
+
+    public ClientePessoaFisica(UUID idPessoa, String cpf, String cnh, LocalDate dataNascimento) {
+        super(idPessoa);
+        this.cpf = cpf;
+        this.cnh = cnh;
+        this.dataNascimento = dataNascimento;
+    }
+
+    // Métodos
+
+    @Override
+    public String toCSV() {
+        return super.toCSV() + ";" +
+                this.cpf + ";" +
+                this.cnh + ";" +
+                this.dataNascimento;
+    }
+
     // Gettes
 
-    String getCNH(){
+    public String getCNH() {
         return this.cnh;
     }
 
-    LocalDate getDataNascimento(){
+    public LocalDate getDataNascimento() {
         return this.dataNascimento;
     }
-    
+
     // Método para obter o CPF. Equivale a getCPF
     @Override
     public String getDocumentoIdentificacao() {
         return this.cpf;
     }
 
-    //Setters
+    // Setters
 
-    void setCPF(String cpf){
+    public void setCPF(String cpf) {
         this.cpf = cpf;
     }
 
-    void setCNH(String cnh){
+    public void setCNH(String cnh) {
         this.cnh = cnh;
     }
 
-    void setDataNascimento(LocalDate dataNascimento){
+    public void setDataNascimento(LocalDate dataNascimento) {
         this.dataNascimento = dataNascimento;
     }
-    
+
 }
