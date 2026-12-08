@@ -1,6 +1,7 @@
 package br.uema.locadora.Model.Pessoa;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Pessoa implements Serializable {
@@ -28,7 +29,7 @@ public class Pessoa implements Serializable {
     };
 
     protected Pessoa(UUID idPessoa) {
-        this.idPessoa = java.util.Objects.requireNonNull(idPessoa);
+        this.idPessoa = Objects.requireNonNull(idPessoa);
     }
 
     // Métodos

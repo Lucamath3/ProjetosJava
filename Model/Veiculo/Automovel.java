@@ -1,5 +1,7 @@
 package br.uema.locadora.Model.Veiculo;
 
+import java.util.UUID;
+
 import br.uema.locadora.Enums.TipoCambio;
 
 public class Automovel extends Veiculo {
@@ -12,7 +14,7 @@ public class Automovel extends Veiculo {
         super();
     }
 
-    public Automovel(java.util.UUID id) { super(id); }
+    public Automovel(UUID id) { super(id); }
 
     @Override
     public Double calcularValorLocacao(Integer numeroDias) {

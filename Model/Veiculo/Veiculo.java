@@ -1,6 +1,7 @@
 package br.uema.locadora.Model.Veiculo;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 import br.uema.locadora.Enums.Situacao;
@@ -41,12 +42,12 @@ public abstract class Veiculo implements Serializable, Locavel{
     };
 
     protected Veiculo(UUID id) {
-        this.idVeiculo = java.util.Objects.requireNonNull(id);
+        this.idVeiculo = Objects.requireNonNull(id);
     }
 
     // Métodos Exigidos
 
-    void exibirInformacoesVeiculo(){
+    public void exibirInformacoesVeiculo(){
         System.out.printf("Situação do veículo placa [%s], modelo %s:\n",this.placa, this.modelo);
         System.out.printf("Marca: %s\nModelo: %s\nAno: %s\nQuilometragem: %s\nVaalor da diária: %",marca,modelo,ano,quilometragem);
     }
