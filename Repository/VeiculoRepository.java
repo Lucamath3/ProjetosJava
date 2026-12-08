@@ -22,6 +22,7 @@ import br.uema.locadora.Model.Veiculo.Motocicleta;
 import br.uema.locadora.Model.Veiculo.Utilitario;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 
+/** Persiste e consulta os veículos da frota. */
 public class VeiculoRepository implements Repositorio<Veiculo, UUID> {
     private final Path arquivo;
     private final Path base;
@@ -35,7 +36,9 @@ public class VeiculoRepository implements Repositorio<Veiculo, UUID> {
     }
 
     public boolean alterarSituacao(Veiculo veiculo, Situacao situacao) {
-        if (new LocacaoRepository(base).atualizarSituacaoAtual(veiculo.getIdVeiculo(), situacao)) return true;
+        if (new LocacaoRepository(base).atualizarSituacaoAtual(veiculo.getIdVeiculo(), situacao)) {
+            return true;
+        }
         veiculo.setAlterarSituacao(situacao);
         return atualizar(veiculo);
     }
@@ -61,7 +64,9 @@ public class VeiculoRepository implements Repositorio<Veiculo, UUID> {
         for (String linha : Arquivo.lerLinhas(arquivo.toString())) {
             try {
                 String[] c = linha.split(";", -1);
-                if (c.length != 12) throw new IllegalArgumentException("Quantidade de campos inválida");
+                if (c.length != 12) {
+                    throw new IllegalArgumentException("Quantidade de campos inválida");
+                }
                 UUID id = UUID.fromString(c[0]);
                 Veiculo v;
                 switch (c[1]) {
@@ -115,11 +120,15 @@ public class VeiculoRepository implements Repositorio<Veiculo, UUID> {
     public boolean remover(UUID id) {
         if (new LocacaoRepository(base).possuiLocacaoVeiculo(id)) {
             Veiculo existente = buscarPorId(id).orElse(null);
-            if (existente == null || existente.getSituacaoVeiculo() == Situacao.LOCADO) return false;
+            if (existente == null || existente.getSituacaoVeiculo() == Situacao.LOCADO) {
+                return false;
+            }
             return alterarSituacao(existente, Situacao.INATIVO);
         }
         List<Veiculo> veiculos = listarTodos();
-        if (!veiculos.removeIf(v -> v.getIdVeiculo().equals(id))) return false;
+        if (!veiculos.removeIf(v -> v.getIdVeiculo().equals(id))) {
+            return false;
+        }
         gravar(veiculos); return true;
     }
 
@@ -150,7 +159,13 @@ public class VeiculoRepository implements Repositorio<Veiculo, UUID> {
         } catch (IOException erro) {
             throw new UncheckedIOException("Erro ao gravar veículos", erro);
         } finally {
-            if (temp != null) try { Files.deleteIfExists(temp); } catch (IOException erro) { throw new UncheckedIOException(erro); }
+            if (temp != null) {
+                try {
+                    Files.deleteIfExists(temp);
+                } catch (IOException erro) {
+                    throw new UncheckedIOException(erro);
+                }
+            }
         }
     }
 

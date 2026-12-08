@@ -8,6 +8,7 @@ import br.uema.locadora.Enums.Situacao;
 import br.uema.locadora.Enums.SituacaoLocacao;
 import br.uema.locadora.Interfaces.Locavel;
 
+/** Representa um veículo da frota e seu estado de locação. */
 public abstract class Veiculo implements Serializable, Locavel{
     
     private final UUID idVeiculo;

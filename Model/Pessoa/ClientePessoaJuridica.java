@@ -2,6 +2,7 @@ package  br.uema.locadora.Model.Pessoa;
 
 import java.util.UUID;
 
+/** Representa um cliente cadastrado como pessoa jurídica. */
 public class ClientePessoaJuridica extends Cliente {
 
     private String cnpj;

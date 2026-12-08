@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import br.uema.locadora.Enums.SituacaoCadastro;
 
+/** Representa os dados comuns de um cliente. */
 public abstract class Cliente extends Pessoa {
 
     private LocalDate dataCadastro;

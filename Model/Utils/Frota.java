@@ -110,7 +110,9 @@ public class Frota implements Repositorio<Veiculo, String> {
     }
 
     private boolean mesmaPlaca(String primeira, String segunda) {
-        return Objects.requireNonNull(primeira, "A placa é obrigatória.").replace("-", "").trim()
-                .equalsIgnoreCase(Objects.requireNonNull(segunda, "A placa é obrigatória.").replace("-", "").trim());
+        return Objects.requireNonNull(primeira,
+             "A placa é obrigatória.").replace("-", "").trim()
+                .equalsIgnoreCase(Objects.requireNonNull(segunda, 
+                    "A placa é obrigatória.").replace("-", "").trim());
     }
 }

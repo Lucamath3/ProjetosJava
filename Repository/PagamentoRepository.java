@@ -19,6 +19,7 @@ import br.uema.locadora.Enums.SituacaoPagamento;
 import br.uema.locadora.Model.Utils.Arquivo;
 import br.uema.locadora.Model.Utils.Pagamento;
 
+/** Persiste e consulta pagamentos de locações. */
 public class PagamentoRepository {
     private final Path arquivo;
 

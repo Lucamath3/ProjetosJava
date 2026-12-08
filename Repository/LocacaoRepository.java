@@ -63,8 +63,12 @@ public class LocacaoRepository {
             if (c[0].equals(idLocacao.toString())) {
                 if (!c[8].equals("FINALIZADA") || c.length < 29)
                     throw new IllegalStateException("A locação precisa estar finalizada para registrar o pagamento.");
-                try { return Optional.of(new BigDecimal(c[28]).setScale(2, RoundingMode.HALF_UP)); }
-                catch (NumberFormatException erro) { throw new IllegalStateException("Valor final inválido na locação.", erro); }
+                try { 
+                    return Optional.of(new BigDecimal(c[28]).setScale(2, RoundingMode.HALF_UP)); 
+                }
+                catch (NumberFormatException erro) {
+                     throw new IllegalStateException("Valor final inválido na locação.", erro); 
+                }
             }
         }
         return Optional.empty();
@@ -79,7 +83,9 @@ public class LocacaoRepository {
             if (c[3].equals(locacao.getVeiculo().getIdVeiculo().toString()) && c[8].equals("ATIVA"))
                 throw new IllegalStateException("O veículo já possui uma locação ativa.");
         }
-        if (vistoria.getItens().size() != 6) throw new IllegalArgumentException("A vistoria inicial deve ter seis itens.");
+        if (vistoria.getItens().size() != 6) {
+            throw new IllegalArgumentException("A vistoria inicial deve ter seis itens.");
+        }
         List<String> c = new ArrayList<>(List.of(locacao.getIdLocacao().toString(), locacao.getCliente().getIdPessoa().toString(),
                 locacao.getFuncionario().getIdPessoa().toString(), locacao.getVeiculo().getIdVeiculo().toString(),
                 locacao.getDataRetirada().toString(), locacao.getDataDevolucaoPrevista().toString(),
@@ -96,33 +102,43 @@ public class LocacaoRepository {
         if (!Double.isFinite(custosAdicionais) || custosAdicionais < 0)
             throw new IllegalArgumentException("Os custos adicionais devem ser um valor não negativo.");
         List<CustoAdicional> custos = new ArrayList<>();
-        if (custosAdicionais > 0) custos.add(new CustoAdicional("Outras despesas", BigDecimal.valueOf(custosAdicionais)));
+        if (custosAdicionais > 0) {
+            custos.add(new CustoAdicional("Outras despesas", BigDecimal.valueOf(custosAdicionais)));
+        }
         return registrarDevolucao(idVeiculo, data, quilometragem, avaliacao, custos, situacaoFinal);
     }
 
     public double registrarDevolucao(UUID idVeiculo, LocalDate data, double quilometragem, AvaliacaoVistoria avaliacao,
             List<CustoAdicional> custos, Situacao situacaoFinal) {
-        if (custos == null || custos.stream().anyMatch(java.util.Objects::isNull)) throw new IllegalArgumentException("Custos adicionais inválidos.");
+        if (custos == null || custos.stream().anyMatch(java.util.Objects::isNull)) 
+            throw new IllegalArgumentException("Custos adicionais inválidos.");
+
         BigDecimal somaCustos = custos.stream().map(CustoAdicional::getValor).reduce(BigDecimal.ZERO, BigDecimal::add);
         double custosAdicionais = somaCustos.doubleValue();
-        if (!Double.isFinite(custosAdicionais)) throw new IllegalArgumentException("Custos adicionais inválidos.");
+        if (!Double.isFinite(custosAdicionais)) 
+            throw new IllegalArgumentException("Custos adicionais inválidos.");
         if (situacaoFinal != Situacao.DISPONIVEL && situacaoFinal != Situacao.MANUTENCAO)
             throw new IllegalArgumentException("A situação após a devolução deve ser DISPONIVEL ou MANUTENCAO.");
         List<String> linhas = Arquivo.lerLinhas(arquivo.toString());
         for (int i = 0; i < linhas.size(); i++) {
             String[] c = campos(linhas.get(i));
-            if (!c[3].equals(idVeiculo.toString()) || !c[8].equals("ATIVA")) continue;
+            if (!c[3].equals(idVeiculo.toString()) || !c[8].equals("ATIVA")) {
+                continue;
+            }
             LocalDate retirada = LocalDate.parse(c[4]);
             LocalDate prevista = LocalDate.parse(c[5]);
             double kmInicial = Double.parseDouble(c[6]);
-            if (data == null || data.isBefore(retirada)) throw new IllegalArgumentException("A devolução não pode ser anterior à retirada.");
+            if (data == null || data.isBefore(retirada)) 
+                throw new IllegalArgumentException("A devolução não pode ser anterior à retirada.");
             if (!Double.isFinite(quilometragem) || quilometragem < kmInicial)
                 throw new IllegalArgumentException("A quilometragem final não pode ser menor que a inicial.");
             long diasPrevistos = Math.max(1, ChronoUnit.DAYS.between(retirada, prevista));
             long diasAtraso = Math.max(0, ChronoUnit.DAYS.between(prevista, data));
             double diaria = Double.parseDouble(c[7]) / diasPrevistos;
             double total = Double.parseDouble(c[7]) + diaria * diasAtraso * 1.20 + custosAdicionais;
-            if (!Double.isFinite(total)) throw new IllegalArgumentException("Valor final inválido.");
+            if (!Double.isFinite(total)) {
+                throw new IllegalArgumentException("Valor final inválido.");
+            }
             List<String> atualizada = new ArrayList<>(List.of(c));
             String tarifaContratada = c.length == 18 ? atualizada.remove(17) : "";
             while (atualizada.size() < 17) atualizada.add(""); // locações antigas sem itens individuais
@@ -152,15 +168,21 @@ public class LocacaoRepository {
     public void aplicarLocacaoAtiva(Veiculo veiculo) {
         for (String linha : Arquivo.lerLinhas(arquivo.toString())) {
             String[] c = campos(linha);
-            if (!c[3].equals(veiculo.getIdVeiculo().toString())) continue;
+            if (!c[3].equals(veiculo.getIdVeiculo().toString())) {
+                continue;
+            }
             try {
                 if (c[8].equals("FINALIZADA") && c.length >= 29) {
                     veiculo.setAtualizarQuilometragem(Math.max(veiculo.getQuilometragem(), Double.parseDouble(c[18])));
-                    if (c.length >= 32) veiculo.setAlterarSituacao(Situacao.valueOf(c[31]));
+                    if (c.length >= 32) {
+                        veiculo.setAlterarSituacao(Situacao.valueOf(c[31]));
+                    }
                 }
                 if (c[8].equals("ATIVA")) {
                     double km = Double.parseDouble(c[6]);
-                    if (!Double.isFinite(km) || km < 0) throw new IllegalArgumentException();
+                    if (!Double.isFinite(km) || km < 0) {
+                        throw new IllegalArgumentException();
+                    }
                     veiculo.setAtualizarQuilometragem(km);
                     veiculo.setAlterarSituacao(Situacao.LOCADO);
                 }
@@ -174,7 +196,9 @@ public class LocacaoRepository {
         List<String> resultado = new ArrayList<>();
         for (String linha : Arquivo.lerLinhas(arquivo.toString())) {
             String[] c = campos(linha);
-            if (!c[3].equals(idVeiculo.toString())) continue;
+            if (!c[3].equals(idVeiculo.toString())) {
+                continue;
+            }
             resultado.add("Locação: " + c[0] + " | Retirada: " + c[4] + "\n" + descrever(c, 11)
                     + "Observações: " + decodificar(c[10]));
             if (c.length >= 29) resultado.add("Devolução: " + c[17] + "\n" + descrever(c, 20)
@@ -186,7 +210,9 @@ public class LocacaoRepository {
     }
 
     private String descrever(String[] c, int inicio) {
-        if (c.length < inicio + 6 || c[inicio].isEmpty()) return "Itens individuais não registrados.\n";
+        if (c.length < inicio + 6 || c[inicio].isEmpty()) {
+            return "Itens individuais não registrados.\n";
+        }
         StringBuilder texto = new StringBuilder();
         for (TipoItemVistoria item : TipoItemVistoria.values()) texto.append(item.getDescricao()).append(": ")
                 .append(c[inicio + item.ordinal()]).append(item == TipoItemVistoria.COMBUSTIVEL ? "%\n" : "\n");
@@ -205,8 +231,12 @@ public class LocacaoRepository {
         List<String> linhas = Arquivo.lerLinhas(arquivo.toString());
         for (int i = linhas.size() - 1; i >= 0; i--) {
             String[] c = campos(linhas.get(i));
-            if (!c[3].equals(idVeiculo.toString())) continue;
-            if (!c[8].equals("FINALIZADA") || c.length < 32) return false;
+            if (!c[3].equals(idVeiculo.toString())) {
+                continue;
+            }
+            if (!c[8].equals("FINALIZADA") || c.length < 32) {
+                return false;
+            }
             c[31] = situacao.name();
             linhas.set(i, String.join(";", c));
             gravar(linhas);
@@ -216,23 +246,37 @@ public class LocacaoRepository {
     }
 
     private String descreverCustos(String campo) {
-        if (campo.isEmpty()) return "";
+        if (campo.isEmpty()) {
+            return "";
+        }
         StringBuilder texto = new StringBuilder("\nDespesas:");
         for (String item : campo.split(",")) {
             String[] partes = item.split(":", -1);
-            if (partes.length != 2) throw new IllegalStateException("Despesa inválida em: " + arquivo);
+            if (partes.length != 2) {
+                throw new IllegalStateException("Despesa inválida em: " + arquivo);
+            }
             texto.append("\n- ").append(decodificar(partes[0])).append(": R$ ").append(partes[1]);
         }
         return texto.toString();
     }
 
+    /**
+     * Codifica o texto em Base64 para preservar caracteres que poderiam ser
+     * interpretados como separadores no arquivo de locações.
+     *
+     * @param valor texto a codificar; {@code null} é tratado como texto vazio
+     * @return texto em UTF-8 codificado em Base64
+     */
     private String codificar(String valor) {
         return Base64.getEncoder().encodeToString((valor == null ? "" : valor).getBytes(StandardCharsets.UTF_8));
     }
 
     private String decodificar(String valor) {
-        try { return new String(Base64.getDecoder().decode(valor), StandardCharsets.UTF_8); }
-        catch (IllegalArgumentException erro) { throw new IllegalStateException("Vistoria inválida em: " + arquivo, erro); }
+        try {
+            return new String(Base64.getDecoder().decode(valor), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException erro) {
+            throw new IllegalStateException("Vistoria inválida em: " + arquivo, erro);
+        }
     }
 
     private void gravar(List<String> linhas) {
@@ -242,12 +286,21 @@ public class LocacaoRepository {
             Files.createDirectories(diretorio);
             temporario = Files.createTempFile(diretorio, ".locacoes-", ".tmp");
             Files.write(temporario, linhas, StandardCharsets.UTF_8);
-            try { Files.move(temporario, arquivo, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); }
-            catch (AtomicMoveNotSupportedException erro) { Files.move(temporario, arquivo, StandardCopyOption.REPLACE_EXISTING); }
+            try {
+                Files.move(temporario, arquivo, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException erro) {
+                Files.move(temporario, arquivo, StandardCopyOption.REPLACE_EXISTING);
+            }
         } catch (IOException erro) {
             throw new UncheckedIOException("Erro ao registrar locação", erro);
         } finally {
-            if (temporario != null) try { Files.deleteIfExists(temporario); } catch (IOException erro) { throw new UncheckedIOException(erro); }
+            if (temporario != null) {
+                try {
+                    Files.deleteIfExists(temporario);
+                } catch (IOException erro) {
+                    throw new UncheckedIOException(erro);
+                }
+            }
         }
     }
 }

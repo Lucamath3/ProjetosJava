@@ -16,19 +16,34 @@ import br.uema.locadora.Model.Utils.Vistoria;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Repository.LocacaoRepository;
 
+/** Coordena a retirada, a devolução e as vistorias de veículos. */
 public class LocacaoService {
     private final ClienteService clientes;
     private final FuncionarioService funcionarios;
     private final VeiculoService veiculos;
     private final LocacaoRepository locacoes;
 
-    public LocacaoService(ClienteService clientes, FuncionarioService funcionarios, VeiculoService veiculos, LocacaoRepository locacoes) {
+    public LocacaoService(ClienteService clientes, FuncionarioService funcionarios,
+            VeiculoService veiculos, LocacaoRepository locacoes) {
         this.clientes = Objects.requireNonNull(clientes);
         this.funcionarios = Objects.requireNonNull(funcionarios);
         this.veiculos = Objects.requireNonNull(veiculos);
         this.locacoes = Objects.requireNonNull(locacoes);
     }
 
+    /**
+     * Registra a locação e a vistoria de retirada de um veículo.
+     * @param documento documento do cliente ativo
+     * @param cpfFuncionario CPF do funcionário ativo
+     * @param placa placa do veículo
+     * @param retirada data da retirada
+     * @param devolucaoPrevista data prevista para devolução
+     * @param quilometragem quilometragem na retirada
+     * @param avaliacao avaliação dos itens da vistoria inicial
+     * @return locação registrada
+     * @throws IllegalArgumentException se os cadastros ou os dados informados forem inválidos
+     * @throws NullPointerException se a avaliação for nula
+     */
     public Locacao realizar(String documento, String cpfFuncionario, String placa, LocalDate retirada,
             LocalDate devolucaoPrevista, double quilometragem, AvaliacaoVistoria avaliacao) {
         Cliente cliente = clientes.consultarClientePorDocumento(documento)
@@ -54,22 +69,50 @@ public class LocacaoService {
         return locacao;
     }
 
+    /**
+     * Registra a devolução com o valor total dos custos adicionais.
+     * @param placa placa do veículo
+     * @param data data da devolução
+     * @param quilometragem quilometragem na devolução
+     * @param avaliacao avaliação dos itens da vistoria de devolução
+     * @param custosAdicionais valor total dos custos adicionais
+     * @param situacaoFinal situação do veículo após a devolução
+     * @return valor final da locação
+     */
     public double devolver(String placa, LocalDate data, double quilometragem, AvaliacaoVistoria avaliacao,
             double custosAdicionais, Situacao situacaoFinal) {
         Veiculo veiculo = veiculos.consultar(placa)
                 .orElseThrow(() -> new IllegalArgumentException("Veículo não encontrado."));
         Objects.requireNonNull(avaliacao, "A vistoria de devolução é obrigatória.");
-        return locacoes.registrarDevolucao(veiculo.getIdVeiculo(), data, quilometragem, avaliacao, custosAdicionais, situacaoFinal);
+        return locacoes.registrarDevolucao(veiculo.getIdVeiculo(), data, quilometragem,
+                avaliacao, custosAdicionais, situacaoFinal);
     }
 
+    /**
+     * Registra a devolução com custos adicionais discriminados.
+     * @param placa placa do veículo
+     * @param data data da devolução
+     * @param quilometragem quilometragem na devolução
+     * @param avaliacao avaliação dos itens da vistoria de devolução
+     * @param custos custos adicionais da locação
+     * @param situacaoFinal situação do veículo após a devolução
+     * @return valor final da locação
+     */
     public double devolver(String placa, LocalDate data, double quilometragem, AvaliacaoVistoria avaliacao,
             List<CustoAdicional> custos, Situacao situacaoFinal) {
         Veiculo veiculo = veiculos.consultar(placa)
                 .orElseThrow(() -> new IllegalArgumentException("Veículo não encontrado."));
         Objects.requireNonNull(avaliacao, "A vistoria de devolução é obrigatória.");
-        return locacoes.registrarDevolucao(veiculo.getIdVeiculo(), data, quilometragem, avaliacao, custos, situacaoFinal);
+        return locacoes.registrarDevolucao(veiculo.getIdVeiculo(), data, quilometragem,
+                avaliacao, custos, situacaoFinal);
     }
 
+    /**
+     * Consulta as vistorias registradas para um veículo.
+     * @param placa placa do veículo
+     * @return representações textuais das vistorias
+     * @throws IllegalArgumentException se o veículo não for encontrado
+     */
     public java.util.List<String> listarVistorias(String placa) {
         Veiculo veiculo = veiculos.consultar(placa)
                 .orElseThrow(() -> new IllegalArgumentException("Veículo não encontrado."));

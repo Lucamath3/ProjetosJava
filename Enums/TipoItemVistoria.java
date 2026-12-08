@@ -1,5 +1,6 @@
 package br.uema.locadora.Enums;
 
+/** Define os itens avaliados em uma vistoria. */
 public enum TipoItemVistoria {
     PNEUS("Pneus"),
     PINTURA("Pintura"),

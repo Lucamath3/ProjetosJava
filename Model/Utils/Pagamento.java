@@ -9,6 +9,7 @@ import java.util.UUID;
 import br.uema.locadora.Enums.FormaPagamento;
 import br.uema.locadora.Enums.SituacaoPagamento;
 
+/** Representa o pagamento associado a uma locação. */
 public class Pagamento implements Serializable {
     private final UUID idPagamento;
     private final UUID idLocacao;
@@ -38,7 +39,9 @@ public class Pagamento implements Serializable {
         this.idLocacao = Objects.requireNonNull(idLocacao);
         this.locacao = locacao;
         this.valor = Objects.requireNonNull(valor);
-        if (valor.signum() < 0 || valor.scale() > 2) throw new IllegalArgumentException("Valor de pagamento inválido.");
+        if (valor.signum() < 0 || valor.scale() > 2) {
+            throw new IllegalArgumentException("Valor de pagamento inválido.");
+        }
         this.formaPagamento = Objects.requireNonNull(formaPagamento);
         this.situacao = Objects.requireNonNull(situacao);
         if ((situacao == SituacaoPagamento.QUITADO) != (dataPagamento != null))
@@ -55,7 +58,9 @@ public class Pagamento implements Serializable {
     public SituacaoPagamento getSituacao() { return situacao; }
 
     public void quitar(LocalDate data) {
-        if (situacao == SituacaoPagamento.QUITADO) throw new IllegalStateException("O pagamento já está quitado.");
+        if (situacao == SituacaoPagamento.QUITADO) {
+            throw new IllegalStateException("O pagamento já está quitado.");
+        }
         dataPagamento = Objects.requireNonNull(data, "A data do pagamento é obrigatória.");
         situacao = SituacaoPagamento.QUITADO;
     }

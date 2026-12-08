@@ -3,19 +3,21 @@ package br.uema.locadora.Model.Utils;
 import java.util.List;
 import br.uema.locadora.Enums.TipoItemVistoria;
 
-    /**
-     * Registrar as condições do veículo na retirada ou devolução.
-     * @param avaliacoes
-     * @param observacao
-     * @param danos
-     */
-
+/** Avaliações dos itens e observações informadas para uma vistoria. */
 public class AvaliacaoVistoria {
     private final List<String> avaliacoes;
     private final String observacao;
     private final String danos;
     
-    // Verifica se as avaliações não são vazias e se correspondem a todos os campos da vistoria
+    /**
+     * Cria uma avaliação para todos os itens, na ordem de {@link TipoItemVistoria}.
+     * O combustível deve ser um percentual inteiro de 0 a 100; os demais itens
+     * aceitam BOM, REGULAR ou DANIFICADO.
+     * @param avaliacoes valores dos itens da vistoria
+     * @param observacao observação geral, ou {@code null} para texto vazio
+     * @param danos descrição de danos, ou {@code null} para texto vazio
+     * @throws IllegalArgumentException se a quantidade ou o valor dos itens for inválido
+     */
     public AvaliacaoVistoria(List<String> avaliacoes, String observacao, String danos) {
         if (avaliacoes == null || avaliacoes.size() != TipoItemVistoria.values().length)
             throw new IllegalArgumentException("Informe a avaliação de todos os itens da vistoria.");
@@ -50,15 +52,17 @@ public class AvaliacaoVistoria {
     private void validarCombustivel(String avaliacao) {
         try {
             int combustivel = Integer.parseInt(avaliacao);
-            if (combustivel < 0 || combustivel > 100) throw new NumberFormatException();
+            if (combustivel < 0 || combustivel > 100) {
+                throw new NumberFormatException();
+            }
         } catch (NumberFormatException erro) {
             throw new IllegalArgumentException("O combustível deve ser um percentual inteiro entre 0 e 100.");
         }
     }
 
     /**
-     * Valida os campos da vistoria, exceto a validação de combustível
-     * @param vistoria avaliação com os campos da vistoria
+     * Adiciona os itens avaliados e a observação à vistoria informada.
+     * @param vistoria vistoria que receberá os dados
      */
     public void preencher(Vistoria vistoria) {
         vistoria.setObservacao(observacao);

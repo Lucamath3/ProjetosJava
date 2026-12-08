@@ -10,6 +10,7 @@ import br.uema.locadora.Model.Pessoa.ClientePessoaJuridica;
 import br.uema.locadora.Model.Utils.Validador;
 import br.uema.locadora.Repository.ClienteRepository;
 
+/** Coordena o cadastro e a consulta de clientes. */
 public class ClienteService {
     private final ClienteRepository clienteRepository;
 

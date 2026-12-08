@@ -16,7 +16,6 @@ import br.uema.locadora.Services.RelatorioService;
 
 /**
  * Ponto de entrada da aplicação e menu para acessar os módulos.
- * MenuPrincipal
  */
 public class MenuPrincipal {
     
@@ -31,7 +30,11 @@ public class MenuPrincipal {
     private final ManutencaoViews manutencao;
     private final RelatorioViews relatorios;
 
-    // Construtor da classe do Menu principal
+    /**
+     * Prepara os módulos acessíveis pelo menu.
+     * @param entrada leitor compartilhado das opções do usuário
+     * @param clientes tela de gerenciamento de clientes
+     */
     public MenuPrincipal(Scanner entrada, ClienteViews clientes) {
         this.entrada = entrada;
         this.clientes = clientes;
@@ -48,7 +51,10 @@ public class MenuPrincipal {
                 veiculoService, pagamentoService, new LocacaoRepository()), entrada);
     }
 
-    // Método Principal do Projeto
+    /**
+     * Inicia a aplicação no console.
+     * @param args argumentos de linha de comando
+     */
     public static void main(String[] args) {
         try (Scanner entrada = new Scanner(System.in)) {
             ClienteService service = new ClienteService(new ClienteRepository());
@@ -56,7 +62,7 @@ public class MenuPrincipal {
         }
     }
 
-    // Método que inicia o fluxo de menus e controle de fluxo com as demais classes
+    /** Exibe o menu e encaminha as opções até o encerramento ou fim da entrada. */
     public void executar() {
         while (true) {
             System.out.println("\n=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+");
@@ -74,7 +80,9 @@ public class MenuPrincipal {
             System.out.println("10. Encerrar sistema");
             System.out.println("========================================");
             System.out.print("Selecione uma opção: ");
-            if (!entrada.hasNextLine()) return;
+            if (!entrada.hasNextLine()) {
+                return;
+            }
             switch (entrada.nextLine().trim()) {
                 case "1":
                     clientes.executar();

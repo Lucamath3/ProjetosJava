@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Representa os dados comuns de uma pessoa. */
 public class Pessoa implements Serializable {
 
     private final UUID idPessoa;

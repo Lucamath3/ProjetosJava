@@ -3,6 +3,7 @@ package br.uema.locadora.Model.Utils;
 import java.io.Serializable;
 import java.util.UUID;
 
+/** Representa a avaliação de um item em uma vistoria. */
 public class ItemVistoria implements Serializable {
     private final UUID idItemVistoria;
     private String descricao;

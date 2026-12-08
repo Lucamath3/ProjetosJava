@@ -13,6 +13,7 @@ import br.uema.locadora.Model.Veiculo.Utilitario;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Services.VeiculoService;
 
+/** Conduz o cadastro e a consulta de veículos no console. */
 public class VeiculoViews {
     private final VeiculoService service;
     private final Scanner entrada;
@@ -22,16 +23,24 @@ public class VeiculoViews {
     public void executar() {
         while (true) {
             System.out.println("\nVeículos: 1 - Cadastrar | 2 - Consultar | 3 - Listar | 4 - Atualizar | 5 - Alterar situação | 0 - Voltar");
-            if (!entrada.hasNextLine()) return;
+            if (!entrada.hasNextLine()) {
+                return;
+            }
             String opcao = entrada.nextLine().trim();
             try {
                 switch (opcao) {
                     case "1":
                         String tipo = ler("Categoria (1 - Automóvel, 2 - Motocicleta, 3 - Utilitário): ");
                         Veiculo novo;
-                        if (tipo.equals("1")) novo = new Automovel();
-                        else if (tipo.equals("2")) novo = new Motocicleta();
-                        else if (tipo.equals("3")) novo = new Utilitario();
+                        if (tipo.equals("1")) {
+                            novo = new Automovel();
+                        }
+                        else if (tipo.equals("2")) {
+                            novo = new Motocicleta();
+                        }
+                        else if (tipo.equals("3")) {
+                            novo = new Utilitario();
+                        }
                         else { System.out.println("Categoria inválida."); break; }
                         novo.setAlterarSituacao(Situacao.DISPONIVEL);
                         preencher(novo);
@@ -42,7 +51,9 @@ public class VeiculoViews {
                         break;
                     case "3":
                         List<Veiculo> veiculos = service.listar();
-                        if (veiculos.isEmpty()) System.out.println("Nenhum veículo cadastrado.");
+                        if (veiculos.isEmpty()) {
+                            System.out.println("Nenhum veículo cadastrado.");
+                        }
                         else veiculos.forEach(this::mostrar);
                         break;
                     case "4":
@@ -65,7 +76,9 @@ public class VeiculoViews {
                 System.out.println("Entrada inválida: " + erro.getMessage());
             } catch (UncheckedIOException | IllegalStateException erro) {
                 System.out.println("Não foi possível concluir a operação: " + erro.getMessage());
-                if (!entrada.hasNextLine()) return;
+                if (!entrada.hasNextLine()) {
+                    return;
+                }
             }
         }
     }
@@ -109,7 +122,9 @@ public class VeiculoViews {
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
-        if (!entrada.hasNextLine()) throw new IllegalStateException("Fim da entrada");
+        if (!entrada.hasNextLine()) {
+            throw new IllegalStateException("Fim da entrada");
+        }
         return entrada.nextLine().trim();
     }
 }

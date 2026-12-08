@@ -79,6 +79,7 @@ public final class Validador {
         if (cnpj == null || !cnpj.matches("(?:[0-9]{14}|[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2})")) {
             return false;
         }
+        // Valida se o CNPJ possui números válidos, removendo . / e -
         String numeros = cnpj.replace(".", "").replace("/", "").replace("-", "");
         return !digitosIguais(numeros)
                 && verificarDigito(numeros, 12, new int[] {5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2})

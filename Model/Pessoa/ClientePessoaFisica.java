@@ -3,6 +3,7 @@ package br.uema.locadora.Model.Pessoa;
 import java.time.LocalDate;
 import java.util.UUID;
 
+/** Representa um cliente cadastrado como pessoa física. */
 public class ClientePessoaFisica extends Cliente {
 
     private String cpf;

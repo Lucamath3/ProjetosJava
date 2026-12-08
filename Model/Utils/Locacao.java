@@ -12,6 +12,7 @@ import br.uema.locadora.Model.Pessoa.Funcionario;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 
 
+/** Representa uma locação e os dados associados ao cliente e veículo. */
 public class Locacao implements Serializable {
 
     private final UUID idLocacao;

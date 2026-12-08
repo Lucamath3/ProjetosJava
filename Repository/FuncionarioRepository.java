@@ -18,6 +18,7 @@ import br.uema.locadora.Interfaces.Repositorio;
 import br.uema.locadora.Model.Pessoa.Funcionario;
 import br.uema.locadora.Model.Utils.Arquivo;
 
+/** Persiste e consulta cadastros de funcionários. */
 public class FuncionarioRepository implements Repositorio<Funcionario, UUID> {
     private final Path arquivo;
     private final Path base;
@@ -39,8 +40,10 @@ public class FuncionarioRepository implements Repositorio<Funcionario, UUID> {
 
     @Override
     public boolean salvar(Funcionario funcionario) {
-        if (buscarPorId(funcionario.getIdPessoa()).isPresent() || buscarPorCPF(funcionario.getCPF()).isPresent()
-                || listarTodos().stream().anyMatch(f -> f.getMatricula().trim().equalsIgnoreCase(funcionario.getMatricula().trim())))
+        if (buscarPorId(funcionario.getIdPessoa()).isPresent() 
+                || buscarPorCPF(funcionario.getCPF()).isPresent()
+                || listarTodos().stream().anyMatch(
+                    f -> f.getMatricula().trim().equalsIgnoreCase(funcionario.getMatricula().trim())))
             return false;
         List<Funcionario> funcionarios = listarTodos();
         funcionarios.add(funcionario);
@@ -65,7 +68,9 @@ public class FuncionarioRepository implements Repositorio<Funcionario, UUID> {
                         CargoFuncionario.valueOf(campos[6]), Double.valueOf(campos[7]));
                 if (campos.length >= 9 && !campos[8].isBlank())
                     f.setCPF(campos[8]);
-                if (campos.length == 10) f.setSituacaoCadastro(SituacaoCadastro.valueOf(campos[9]));
+                if (campos.length == 10) {
+                    f.setSituacaoCadastro(SituacaoCadastro.valueOf(campos[9]));
+                }
                 f.setNomePessoa(campos[1]);
                 f.setTelefone(campos[2]);
                 f.setEmail(campos[3]);
@@ -99,7 +104,9 @@ public class FuncionarioRepository implements Repositorio<Funcionario, UUID> {
     @Override
     public boolean remover(UUID id) {
         Optional<Funcionario> existente = buscarPorId(id);
-        if (existente.isEmpty()) return false;
+        if (existente.isEmpty()) {
+            return false;
+        }
         if (new LocacaoRepository(base).possuiLocacaoFuncionario(id)) {
             Funcionario funcionario = existente.get();
             funcionario.setSituacaoCadastro(SituacaoCadastro.INATIVO);

@@ -13,6 +13,7 @@ import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Enums.SituacaoLocacao;
 import br.uema.locadora.Enums.SituacaoCadastro;
 
+/** Representa os dados da locadora. */
 public class Locadora implements Serializable {
     private final Frota frota = new Frota();
     private final List<Cliente> clientes = new ArrayList<>();
@@ -31,7 +32,8 @@ public class Locadora implements Serializable {
     }
 
     public boolean removerCliente(Cliente cliente) {
-        if (cliente != null && clientes.contains(cliente) && locacoes.stream().anyMatch(l -> l.getCliente().getIdPessoa().equals(cliente.getIdPessoa()))) {
+        if (cliente != null && clientes.contains(cliente)
+                && locacoes.stream().anyMatch(l -> l.getCliente().getIdPessoa().equals(cliente.getIdPessoa()))) {
             cliente.setSituacaoCadastro(SituacaoCadastro.INATIVO);
             return true;
         }
@@ -41,7 +43,8 @@ public class Locadora implements Serializable {
     public void adicionarFuncionario(Funcionario funcionario) {
         Objects.requireNonNull(funcionario, "O funcionário é obrigatório.");
         String matricula = Objects.requireNonNull(funcionario.getMatricula(), "A matrícula é obrigatória.").trim();
-        if (matricula.isEmpty()) throw new IllegalArgumentException("A matrícula é obrigatória.");
+        if (matricula.isEmpty())
+            throw new IllegalArgumentException("A matrícula é obrigatória.");
         if (funcionarios.stream().anyMatch(f -> f.getIdPessoa().equals(funcionario.getIdPessoa())
                 || f.getMatricula().trim().equalsIgnoreCase(matricula)))
             throw new IllegalArgumentException("Funcionário ou matrícula já cadastrada.");
@@ -49,7 +52,8 @@ public class Locadora implements Serializable {
     }
 
     public boolean removerFuncionario(Funcionario funcionario) {
-        if (funcionario != null && funcionarios.contains(funcionario) && locacoes.stream().anyMatch(l -> l.getFuncionario().getIdPessoa().equals(funcionario.getIdPessoa()))) {
+        if (funcionario != null && funcionarios.contains(funcionario) && locacoes.stream()
+                .anyMatch(l -> l.getFuncionario().getIdPessoa().equals(funcionario.getIdPessoa()))) {
             funcionario.setSituacaoCadastro(SituacaoCadastro.INATIVO);
             return true;
         }
@@ -65,7 +69,8 @@ public class Locadora implements Serializable {
         if (locacoes.stream().anyMatch(l -> frota.buscarVeiculo(l.getVeiculo().getPlaca()) == veiculo
                 && l.getSituacao() == SituacaoLocacao.ATIVA))
             throw new IllegalStateException("O veículo já possui uma locação ativa.");
-        if (cliente.getSituacaoCadastro() != SituacaoCadastro.ATIVO || funcionario.getSituacaoCadastro() != SituacaoCadastro.ATIVO)
+        if (cliente.getSituacaoCadastro() != SituacaoCadastro.ATIVO
+                || funcionario.getSituacaoCadastro() != SituacaoCadastro.ATIVO)
             throw new IllegalStateException("Cliente e funcionário devem estar ativos.");
         Locacao locacao = new Locacao(cliente, veiculo, funcionario, dataRetirada, dataDevolucaoPrevista);
         locacoes.add(locacao);
@@ -97,7 +102,8 @@ public class Locadora implements Serializable {
     }
 
     private String normalizarDocumento(String documento) {
-        return Objects.requireNonNull(documento, "Documento obrigatório.").replace(".", "").replace("/", "").replace("-", "");
+        return Objects.requireNonNull(documento, "Documento obrigatório.").replace(".", "").replace("/", "")
+                .replace("-", "");
     }
 
     public Frota getFrota() {

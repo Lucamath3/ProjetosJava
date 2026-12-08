@@ -16,6 +16,7 @@ import br.uema.locadora.Services.LocacaoService;
 import br.uema.locadora.Enums.Situacao;
 import br.uema.locadora.Enums.TipoItemVistoria;
 
+/** Conduz os fluxos de locação, devolução e consulta de vistorias no console. */
 public class LocacaoViews {
     private final LocacaoService service;
     private final Scanner entrada;
@@ -66,7 +67,9 @@ public class LocacaoViews {
         System.out.println("Despesas adicionais: informe danos, limpeza, combustível ou outras despesas.");
         while (true) {
             String descricao = ler("Descrição (vazio para concluir): ");
-            if (descricao.isEmpty()) return custos;
+            if (descricao.isEmpty()) {
+                return custos;
+            }
             custos.add(new CustoAdicional(descricao, new BigDecimal(ler("Valor: R$ "))));
         }
     }
@@ -74,7 +77,9 @@ public class LocacaoViews {
     public void listarVistorias() {
         try {
             List<String> vistorias = service.listarVistorias(ler("Placa do veículo: "));
-            if (vistorias.isEmpty()) System.out.println("Nenhuma vistoria encontrada.");
+            if (vistorias.isEmpty()) {
+                System.out.println("Nenhuma vistoria encontrada.");
+            }
             else vistorias.forEach(v -> System.out.println("\n" + v));
         } catch (IllegalArgumentException | IllegalStateException | UncheckedIOException erro) {
             System.out.println("Não foi possível consultar as vistorias: " + erro.getMessage());
@@ -96,7 +101,9 @@ public class LocacaoViews {
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
-        if (!entrada.hasNextLine()) throw new IllegalStateException("Fim da entrada");
+        if (!entrada.hasNextLine()) {
+            throw new IllegalStateException("Fim da entrada");
+        }
         return entrada.nextLine().trim();
     }
 }

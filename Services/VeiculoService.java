@@ -10,6 +10,7 @@ import br.uema.locadora.Model.Veiculo.Utilitario;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Repository.VeiculoRepository;
 
+/** Coordena o cadastro, a consulta e a manutenção de veículos. */
 public class VeiculoService {
     private final VeiculoRepository repository;
 
@@ -49,18 +50,26 @@ public class VeiculoService {
     }
 
     public boolean atualizar(Veiculo veiculo) {
-        if (!valido(veiculo)) return false;
+        if (!valido(veiculo)) {
+            return false;
+        }
         Optional<Veiculo> existente = repository.buscarPorId(veiculo.getIdVeiculo());
         if (existente.isEmpty() || existente.get().getSituacaoVeiculo() == Situacao.LOCADO
                 || existente.get().getSituacaoVeiculo() != veiculo.getSituacaoVeiculo()
-                || existente.get().getClass() != veiculo.getClass()) return false;
+                || existente.get().getClass() != veiculo.getClass()) {
+            return false;
+        }
         return repository.atualizar(veiculo);
     }
 
     public boolean alterarSituacao(String placa, Situacao situacao) {
-        if (situacao == null || situacao == Situacao.LOCADO) return false;
+        if (situacao == null || situacao == Situacao.LOCADO) {
+            return false;
+        }
         Optional<Veiculo> existente = consultar(placa);
-        if (existente.isEmpty() || existente.get().getSituacaoVeiculo() == Situacao.LOCADO) return false;
+        if (existente.isEmpty() || existente.get().getSituacaoVeiculo() == Situacao.LOCADO) {
+            return false;
+        }
         Veiculo veiculo = existente.get();
         return repository.alterarSituacao(veiculo, situacao);
     }
@@ -69,7 +78,9 @@ public class VeiculoService {
         if (v == null || v.getPlaca() == null || !v.getPlaca().toUpperCase(java.util.Locale.ROOT).matches("[A-Z]{3}-?[0-9][A-Z0-9][0-9]{2}")
                 || !texto(v.getMarca()) || !texto(v.getModelo()) || v.getAno() == null || !v.getAno().matches("[0-9]{4}")
                 || !Double.isFinite(v.getQuilometragem()) || v.getQuilometragem() < 0 || v.getValorDiaria() == null
-                || !Double.isFinite(v.getValorDiaria()) || v.getValorDiaria() <= 0 || v.getSituacaoVeiculo() == null) return false;
+                || !Double.isFinite(v.getValorDiaria()) || v.getValorDiaria() <= 0 || v.getSituacaoVeiculo() == null) {
+            return false;
+        }
         if (v instanceof Automovel) {
             Automovel a = (Automovel) v;
             return a.getQuantidadePortas() != null && a.getQuantidadePortas() > 0 && a.getQuantiadePassageiros() != null

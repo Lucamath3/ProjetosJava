@@ -2,8 +2,11 @@ package  br.uema.locadora.Model.Pessoa;
 
 import  br.uema.locadora.Enums.CargoFuncionario;
 import br.uema.locadora.Enums.SituacaoCadastro;
+
+import java.util.Objects;
 import java.util.UUID;
 
+/** Representa um funcionário da locadora. */
 public class Funcionario extends Pessoa {
 
     private String matricula;
@@ -12,16 +15,19 @@ public class Funcionario extends Pessoa {
     private Double salarioFuncionario;
     private SituacaoCadastro situacaoCadastro = SituacaoCadastro.ATIVO;
 
-    public SituacaoCadastro getSituacaoCadastro() { return situacaoCadastro; }
-    public void setSituacaoCadastro(SituacaoCadastro situacao) { this.situacaoCadastro = java.util.Objects.requireNonNull(situacao); }
+    public SituacaoCadastro getSituacaoCadastro() { 
+        return situacaoCadastro; 
+    }
+    public void setSituacaoCadastro(SituacaoCadastro situacao) {
+        this.situacaoCadastro = Objects.requireNonNull(situacao);
+     }
 
     // Construtor vazio
     public Funcionario() {
         super(); //Sobrescreve o construtor da classe Pessoa
     }
 
-    public Funcionario(String matricula, 
-                      CargoFuncionario cargoFuncionario, 
+    public Funcionario(String matricula, CargoFuncionario cargoFuncionario, 
                       Double salarioFuncionario){
         this.matricula = matricula;
         this.cargoFuncionario = cargoFuncionario;
@@ -72,6 +78,11 @@ public class Funcionario extends Pessoa {
 
     @Override
     public String toCSV() {
-        return super.toCSV() + ";" + matricula + ";" + cargoFuncionario + ";" + salarioFuncionario + ";" + (cpf == null ? "" : cpf) + ";" + situacaoCadastro;
+        return super.toCSV() + ";" + 
+        matricula + ";" + 
+        cargoFuncionario + ";" + 
+        salarioFuncionario + ";" + 
+        (cpf == null ? "" : cpf) + 
+        ";" + situacaoCadastro;
     }
 }

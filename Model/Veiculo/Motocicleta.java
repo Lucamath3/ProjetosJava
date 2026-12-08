@@ -2,6 +2,7 @@ package br.uema.locadora.Model.Veiculo;
 
 import br.uema.locadora.Enums.TipoPartida;
 
+/** Representa uma motocicleta e suas características. */
 public class Motocicleta extends Veiculo {
 
     private Integer cilindrada;

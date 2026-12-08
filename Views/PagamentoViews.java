@@ -12,6 +12,7 @@ import br.uema.locadora.Enums.FormaPagamento;
 import br.uema.locadora.Model.Utils.Pagamento;
 import br.uema.locadora.Services.PagamentoService;
 
+/** Conduz as operações de pagamento no console. */
 public class PagamentoViews {
     private final PagamentoService service;
     private final Scanner entrada;
@@ -24,7 +25,9 @@ public class PagamentoViews {
     public void executar() {
         while (true) {
             System.out.println("\nPagamentos: 1 - Registrar pendente | 2 - Consultar | 3 - Listar | 4 - Quitar | 0 - Voltar");
-            if (!entrada.hasNextLine()) return;
+            if (!entrada.hasNextLine()) {
+                return;
+            }
             String opcao = entrada.nextLine().trim();
             try {
                 switch (opcao) {
@@ -39,7 +42,9 @@ public class PagamentoViews {
                         break;
                     case "3":
                         List<Pagamento> lista = service.listar();
-                        if (lista.isEmpty()) System.out.println("Nenhum pagamento cadastrado.");
+                        if (lista.isEmpty()) {
+                            System.out.println("Nenhum pagamento cadastrado.");
+                        }
                         else lista.forEach(this::mostrar);
                         break;
                     case "4":
@@ -54,7 +59,9 @@ public class PagamentoViews {
                 System.out.println("Entrada inválida: " + erro.getMessage());
             } catch (UncheckedIOException | IllegalStateException erro) {
                 System.out.println("Não foi possível concluir a operação: " + erro.getMessage());
-                if (!entrada.hasNextLine()) return;
+                if (!entrada.hasNextLine()) {
+                    return;
+                }
             }
         }
     }
@@ -70,7 +77,9 @@ public class PagamentoViews {
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
-        if (!entrada.hasNextLine()) throw new IllegalStateException("Fim da entrada");
+        if (!entrada.hasNextLine()) {
+            throw new IllegalStateException("Fim da entrada");
+        }
         return entrada.nextLine().trim();
     }
 }

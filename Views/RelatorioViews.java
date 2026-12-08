@@ -16,6 +16,7 @@ import br.uema.locadora.Model.Utils.ResumoLocacao;
 import br.uema.locadora.Model.Veiculo.Veiculo;
 import br.uema.locadora.Services.RelatorioService;
 
+/** Apresenta consultas e relatórios no console. */
 public class RelatorioViews {
     private final RelatorioService service;
     private final Scanner entrada;
@@ -27,7 +28,9 @@ public class RelatorioViews {
             System.out.println("\nRelatórios:\n1 - Clientes\n2 - Todos os veículos\n3 - Veículos disponíveis"
                     + "\n4 - Veículos locados\n5 - Veículos em manutenção\n6 - Locações por cliente"
                     + "\n7 - Locações por veículo\n8 - Locações em atraso\n9 - Pagamentos pendentes\n0 - Voltar");
-            if (!entrada.hasNextLine()) return;
+            if (!entrada.hasNextLine()) {
+                return;
+            }
             String opcao = entrada.nextLine().trim();
             try {
                 switch (opcao) {
@@ -45,7 +48,9 @@ public class RelatorioViews {
                 }
             } catch (IllegalArgumentException | IllegalStateException | UncheckedIOException erro) {
                 System.out.println("Não foi possível gerar o relatório: " + erro.getMessage());
-                if (!entrada.hasNextLine()) return;
+                if (!entrada.hasNextLine()) {
+                    return;
+                }
             }
         }
     }
@@ -93,7 +98,9 @@ public class RelatorioViews {
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
-        if (!entrada.hasNextLine()) throw new IllegalStateException("Fim da entrada");
+        if (!entrada.hasNextLine()) {
+            throw new IllegalStateException("Fim da entrada");
+        }
         return entrada.nextLine().trim();
     }
 }

@@ -9,6 +9,7 @@ import br.uema.locadora.Enums.CargoFuncionario;
 import br.uema.locadora.Model.Pessoa.Funcionario;
 import br.uema.locadora.Services.FuncionarioService;
 
+/** Conduz o cadastro de funcionários no console. */
 public class FuncionarioViews {
     private final FuncionarioService service;
     private final Scanner entrada;
@@ -21,7 +22,9 @@ public class FuncionarioViews {
     public void executar() {
         while (true) {
             System.out.println("\nFuncionários: 1 - Cadastrar | 2 - Consultar | 3 - Listar | 4 - Atualizar | 5 - Remover | 0 - Voltar");
-            if (!entrada.hasNextLine()) return;
+            if (!entrada.hasNextLine()) {
+                return;
+            }
             String opcao = entrada.nextLine().trim();
             try {
                 switch (opcao) {
@@ -36,12 +39,16 @@ public class FuncionarioViews {
                         break;
                     case "3":
                         List<Funcionario> funcionarios = service.listar();
-                        if (funcionarios.isEmpty()) System.out.println("Nenhum funcionário cadastrado.");
+                        if (funcionarios.isEmpty()) {
+                            System.out.println("Nenhum funcionário cadastrado.");
+                        }
                         else funcionarios.forEach(this::mostrar);
                         break;
                     case "4":
                         Funcionario funcionario = service.consultar(ler("CPF: ")).orElse(null);
-                        if (funcionario == null) System.out.println("Funcionário não encontrado.");
+                        if (funcionario == null) {
+                            System.out.println("Funcionário não encontrado.");
+                        }
                         else {
                             System.out.println("Informe todos os dados atualizados.");
                             preencher(funcionario);
@@ -58,7 +65,9 @@ public class FuncionarioViews {
                 System.out.println("Entrada inválida: " + erro.getMessage());
             } catch (UncheckedIOException | IllegalStateException erro) {
                 System.out.println("Não foi possível concluir a operação: " + erro.getMessage());
-                if (!entrada.hasNextLine()) return;
+                if (!entrada.hasNextLine()) {
+                    return;
+                }
             }
         }
     }
@@ -82,7 +91,9 @@ public class FuncionarioViews {
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
-        if (!entrada.hasNextLine()) throw new IllegalStateException("Fim da entrada");
+        if (!entrada.hasNextLine()) {
+            throw new IllegalStateException("Fim da entrada");
+        }
         return entrada.nextLine().trim();
     }
 }

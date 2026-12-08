@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import br.uema.locadora.Enums.TipoCambio;
 
+/** Representa um automóvel disponível para locação. */
 public class Automovel extends Veiculo {
 
     private Integer quantidadePortas;

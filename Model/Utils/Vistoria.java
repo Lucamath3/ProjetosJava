@@ -11,6 +11,7 @@ import java.util.UUID;
 import br.uema.locadora.Enums.TipoVistoria;
 import br.uema.locadora.Model.Pessoa.Funcionario;
 
+/** Representa uma vistoria de veículo em uma locação. */
 public class Vistoria implements Serializable {
     private final UUID idVistoria;
     private Locacao locacao;

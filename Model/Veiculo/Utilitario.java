@@ -1,5 +1,6 @@
 package br.uema.locadora.Model.Veiculo;
 
+/** Representa um veículo utilitário e sua capacidade de carga. */
 public class Utilitario extends Veiculo{
 
     private Double capacidadeCarga; //Toneladas
