@@ -21,7 +21,9 @@ public class RelatorioViews {
     private final RelatorioService service;
     private final Scanner entrada;
 
-    public RelatorioViews(RelatorioService service, Scanner entrada) { this.service = service; this.entrada = entrada; }
+    public RelatorioViews(RelatorioService service, Scanner entrada) {
+         this.service = service; this.entrada = entrada; 
+        }
 
     public void executar() {
         while (true) {
