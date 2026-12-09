@@ -22,7 +22,19 @@ public class VeiculoViews {
 
     public void executar() {
         while (true) {
-            System.out.println("\nVeículos: 1 - Cadastrar | 2 - Consultar | 3 - Listar | 4 - Atualizar | 5 - Alterar situação | 0 - Voltar");
+            System.out.println("\n=================================");
+            System.out.println("GERENCIAMENTO DE VEÍCULOS");
+            System.out.println("1. Cadastrar automóvel");
+            System.out.println("2. Cadastrar motocicleta");
+            System.out.println("3. Cadastrar utilitário");
+            System.out.println("4. Consultar veículo");
+            System.out.println("5. Listar veículos");
+            System.out.println("6. Atualizar veículo");
+            System.out.println("7. Remover ou inativar veículo");
+            System.out.println("8. Consultar disponibilidade");
+            System.out.println("9. Voltar");
+            System.out.println("=================================");
+            System.out.print("Selecione uma opção: ");
             if (!entrada.hasNextLine()) {
                 return;
             }
@@ -30,46 +42,51 @@ public class VeiculoViews {
             try {
                 switch (opcao) {
                     case "1":
-                        String tipo = ler("Categoria (1 - Automóvel, 2 - Motocicleta, 3 - Utilitário): ");
+                    case "2":
+                    case "3":
                         Veiculo novo;
-                        if (tipo.equals("1")) {
+                        if (opcao.equals("1")) {
                             novo = new Automovel();
                         }
-                        else if (tipo.equals("2")) {
+                        else if (opcao.equals("2")) {
                             novo = new Motocicleta();
                         }
-                        else if (tipo.equals("3")) {
+                        else {
                             novo = new Utilitario();
                         }
-                        else { System.out.println("Categoria inválida."); break; }
                         novo.setAlterarSituacao(Situacao.DISPONIVEL);
                         preencher(novo);
                         System.out.println(service.cadastrar(novo) ? "Veículo cadastrado." : "Dados inválidos ou placa já cadastrada.");
                         break;
-                    case "2":
+                    case "4":
                         service.consultar(ler("Placa: ")).ifPresentOrElse(this::mostrar, () -> System.out.println("Veículo não encontrado."));
                         break;
-                    case "3":
+                    case "5":
                         List<Veiculo> veiculos = service.listar();
                         if (veiculos.isEmpty()) {
                             System.out.println("Nenhum veículo cadastrado.");
                         }
                         else veiculos.forEach(this::mostrar);
                         break;
-                    case "4":
+                    case "6":
                         Veiculo veiculo = service.consultar(ler("Placa: ")).orElse(null);
                         if (veiculo == null) { System.out.println("Veículo não encontrado."); break; }
                         System.out.println("Informe todos os dados atualizados.");
                         preencher(veiculo);
                         System.out.println(service.atualizar(veiculo) ? "Veículo atualizado." : "Dados inválidos ou placa já cadastrada.");
                         break;
-                    case "5":
+                    case "7":
                         String placa = ler("Placa: ");
-                        Situacao situacao = Situacao.valueOf(ler("Situação (DISPONIVEL/MANUTENCAO/INATIVO): ").toUpperCase(Locale.ROOT));
-                        System.out.println(service.alterarSituacao(placa, situacao) ? "Situação atualizada."
-                                : "Veículo não encontrado ou alteração de situação não permitida.");
+                        System.out.println(service.alterarSituacao(placa, Situacao.INATIVO) ? "Veículo inativado."
+                                : "Veículo não encontrado ou inativação não permitida.");
                         break;
-                    case "0": return;
+                    case "8":
+                        service.consultar(ler("Placa: ")).ifPresentOrElse(
+                                v -> System.out.println(v.estaDisponivel() ? "Veículo disponível para locação."
+                                        : "Veículo indisponível para locação. Situação: " + v.getSituacaoVeiculo()),
+                                () -> System.out.println("Veículo não encontrado."));
+                        break;
+                    case "9": return;
                     default: System.out.println("Opção inválida.");
                 }
             } catch (IllegalArgumentException erro) {
